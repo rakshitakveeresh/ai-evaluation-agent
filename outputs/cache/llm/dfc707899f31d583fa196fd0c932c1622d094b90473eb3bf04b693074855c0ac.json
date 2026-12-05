@@ -1,0 +1,18 @@
+{
+  "semantic_alignment": 1,
+  "behavioural_alignment": 1,
+  "preference_alignment": 1,
+  "personality_alignment": 0,
+  "contextual_alignment": 1,
+  "expressive_alignment": 1,
+  "contradictions": [
+    "Human states they almost always buy a single item and only rarely buy two of the same product when discounted, while AI claims to regularly buy certain products in bulk."
+  ],
+  "unsupported_claims": [
+    "AI specifies buying Head & Shoulders shampoo and Nivea roll-on deodorant in bulk, which is not mentioned by the human."
+  ],
+  "lost_nuances": [
+    "Human emphasizes buying only one item as it runs out and bulk buying only rarely when discounted, which AI does not reflect."
+  ],
+  "explanation": "The human answer indicates a preference for buying single items as needed and only occasionally buying two when discounted, whereas the AI answer claims regular bulk buying of specific products. This contradicts the human's stated behavior and introduces unsupported product specifics. The AI also omits the nuance that bulk buying is rare and discount-driven."
+}

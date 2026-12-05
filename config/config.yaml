@@ -1,0 +1,24 @@
+evaluation:
+  semantic_metric_weights:
+    cosine_similarity_100: 0.25
+    bertscore_f1: 0.25
+    bleurt_score_100: 0.25
+    moverscore_score_100: 0.25
+  llm_repeats: 1
+
+scoring:
+  semantic_fidelity_weight: 0.30
+  behavioural_fidelity_weight: 0.50
+  factual_consistency_weight: 0.20
+  contradiction_penalty: 2.0
+  unsupported_claim_penalty: 1.0
+
+llm:
+  provider: openai
+  model: gpt-4.1-mini
+  temperature: 0.1
+
+models:
+  sentence_transformer: sentence-transformers/all-MiniLM-L6-v2
+  bertscore_model: distilbert-base-uncased
+  bleurt_checkpoint: ~/.cache/bleurt/BLEURT-20-D6

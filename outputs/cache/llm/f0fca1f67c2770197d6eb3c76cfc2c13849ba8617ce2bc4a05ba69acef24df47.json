@@ -1,0 +1,21 @@
+{
+  "semantic_alignment": 3,
+  "behavioural_alignment": 3,
+  "preference_alignment": 2,
+  "personality_alignment": 1,
+  "contextual_alignment": 3,
+  "expressive_alignment": 2,
+  "contradictions": [],
+  "unsupported_claims": [
+    "discovery through dermatologists and skincare experts on Instagram",
+    "doing own research on ingredients and reviews",
+    "preference for high-quality, organic, sustainable products",
+    "preference against strong scents or harsh textures",
+    "preference for minimalistic and functional packaging"
+  ],
+  "lost_nuances": [
+    "human mentions discovering products from people with similar skin issues and friends, which is more personal and specific",
+    "human answer is more casual and less detailed about product qualities influencing trial"
+  ],
+  "explanation": "Both answers agree that Instagram is a key source for discovering personal care products, showing strong semantic and behavioural alignment. The human emphasizes following people with similar skin issues and friends as sources, which the AI omits, losing nuance. The AI adds details about researching ingredients, product qualities (organic, sustainable), and packaging preferences, which are unsupported by the human answer. There are no direct contradictions, but the AI introduces several unsupported claims and misses the personal connection aspect highlighted by the human."
+}

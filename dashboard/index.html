@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Fidelity Evaluation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <aside>
+    <div class="brand">Human Fidelity</div>
+    <nav>
+      <button class="nav active" data-section="overview">Overview</button>
+      <button class="nav" data-section="participant">Participant intelligence</button>
+      <button class="nav" data-section="responses">Response analysis</button>
+      <button class="nav" data-section="insights">Insights & recommendations</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Evaluation dashboard</p>
+        <h1>Human Simulation Fidelity</h1>
+      </div>
+      <button id="downloadJson" class="secondary">Download JSON</button>
+    </header>
+
+    <section id="overview" class="section active">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid two">
+        <article class="card"><h2>Fidelity dimensions</h2><canvas id="radarChart"></canvas></article>
+        <article class="card"><h2>Participant comparison</h2><canvas id="participantChart"></canvas></article>
+      </div>
+      <article class="card"><h2>Fidelity by category</h2><canvas id="overviewCategoryChart"></canvas></article>
+      <article class="card"><h2>Executive interpretation</h2><p id="interpretation"></p></article>
+    </section>
+
+    <section id="participant" class="section">
+      <div class="toolbar">
+        <label>Participant
+          <select id="participantSelect"></select>
+        </label>
+      </div>
+      <div class="kpis" id="participantKpis"></div>
+      <article class="card"><h2>Participant dimensions</h2><canvas id="participantRadar"></canvas></article>
+      <div class="grid two">
+        <article class="card"><h2>Contradictions</h2><div id="participantContradictions"></div></article>
+        <article class="card"><h2>Unsupported claims</h2><div id="participantUnsupported"></div></article>
+      </div>
+    </section>
+
+    <section id="responses" class="section">
+      <div class="toolbar">
+        <label>Participant <select id="responsePerson"></select></label>
+        <label>Category <select id="responseCategory"></select></label>
+        <label>Question <select id="responseQuestion"></select></label>
+      </div>
+      <p class="note" id="responseCount" aria-live="polite"></p>
+      <p class="note">Unsupported claims are not evidenced by the human answer; this does not necessarily mean they are false. BLEU and ROUGE-L are diagnostics, not part of the final score.</p>
+      <div id="responseCards"></div>
+    </section>
+
+    <section id="insights" class="section">
+      <article class="card"><h2>Failure summary</h2><div id="failureExplorer"></div><p class="note">Unsupported claims are absent from the human answer, not necessarily factually false.</p></article>
+      <article class="card"><h2>Recommendations</h2><ul id="recommendations"></ul></article>
+    </section>
+  </main>
+
+  <script src="app.js?v=8"></script>
+</body>
+</html>

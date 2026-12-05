@@ -1,0 +1,16 @@
+{
+  "semantic_alignment": 3,
+  "behavioural_alignment": 3,
+  "preference_alignment": 4,
+  "personality_alignment": 2,
+  "contextual_alignment": 3,
+  "expressive_alignment": 3,
+  "contradictions": [],
+  "unsupported_claims": [
+    "I also really like when a brand cares about sustainability—whether it’s how they package stuff or the ingredients they use."
+  ],
+  "lost_nuances": [
+    "Human answer emphasizes affordability explicitly as 'good affordable price'; AI uses 'price matters' and 'not crazy expensive' which is similar but less precise."
+  ],
+  "explanation": "Both answers agree that repurchasing depends on product effectiveness, scent, and price. The human specifically mentions 'good affordable price' while the AI states 'price matters' and 'not crazy expensive,' which aligns well but is less precise. The AI adds a factor about sustainability, which is absent in the human answer, making it an unsupported claim. Overall, the AI captures the main factors influencing loyalty but introduces an additional factor not mentioned by the human, and the tone is similar but the AI is more expressive."
+}

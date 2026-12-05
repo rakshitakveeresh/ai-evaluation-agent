@@ -1,0 +1,29 @@
+{
+  "n_pairs": 30,
+  "n_people": 3,
+  "n_questions": 10,
+  "overall_score": 21.7,
+  "person_scores": {
+    "c_human": 21.1,
+    "s_human": 21.8,
+    "g_human": 22.1
+  },
+  "category_scores": {
+    "shopping behavior": 21.6,
+    "product preferences": 23.2,
+    "influences": 14.2,
+    "brand loyalty": 21.8
+  },
+  "question_scores": {
+    "where do you typically purchase your personal care products, and why?": 24.5,
+    "which personal care brands do you buy most often for skincare (or body wash) products, and why?": 27.1,
+    "what is the ideal size and packaging for a body wash product for you? for example regarding volume in ml, materials used, design, functionality, informativeness, \u2026": 22.5,
+    "which personal care products, if any, do you regularly buy in larger/bulk quantities?": 21.2,
+    "if you could choose one celebrity to represent a brand of men's or women's skin and body care products that inspires you to make a purchase, who would that celebrity be and why?": 14.2,
+    "how long have you been using your current brand of toothpaste? do you also remember the last time you switched brands and why?": 23.5,
+    "if you would create the perfect body wash for you, what ingredients would it have? what other features you would prefer?": 20.1,
+    "Which out of the following type of body lotion you would prefer and why? Option 1 \u2013 Dove Body Love Nourished\nRadiance Body Lotion Option 2 \u2013 Dove Body Love Light Hydration Body Lotion Option 3 \u2013 Dove Body Love Pro Age\nBody Lotion for Mature Skin Option 4 \u2013 Dove Body Love Supple Bounce Body Lotion": 22.7,
+    "How likely are you to repurchase your preferred personal care brand, and what factors influence your loyalty to that brand?": 21.8,
+    "How do you discover new personal care products, and what influences your decision to try them?": 19.2
+  }
+}

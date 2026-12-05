@@ -1,0 +1,2482 @@
+{
+  "metadata": {
+    "dataset": "data/RB_GenAI_Datatest.xlsx",
+    "validation": {
+      "row_count": 30,
+      "missing_values": {
+        "id": 0,
+        "question_category": 0,
+        "question": 0,
+        "person_id": 0,
+        "human_answer": 0,
+        "ai_answer": 0
+      },
+      "duplicate_rows": 0,
+      "person_counts": {
+        "c_human": 10,
+        "s_human": 10,
+        "g_human": 10
+      },
+      "category_counts": {
+        "product preferences": 15,
+        "shopping behavior": 9,
+        "influences": 3,
+        "brand loyalty": 3
+      }
+    },
+    "llm_status": "available",
+    "llm_model": "gpt-4.1-mini",
+    "weights": {
+      "semantic_fidelity_weight": 0.3,
+      "behavioural_fidelity_weight": 0.5,
+      "factual_consistency_weight": 0.2,
+      "contradiction_penalty": 2.0,
+      "unsupported_claim_penalty": 1.0
+    },
+    "semantic_metric_weights": {
+      "cosine_similarity_100": 0.25,
+      "bertscore_f1": 0.25,
+      "bleurt_score_100": 0.25,
+      "moverscore_score_100": 0.25
+    },
+    "note": "Semantic fidelity averages cosine similarity, BERTScore, BLEURT, and MoverScore. BLEU and ROUGE are reported as diagnostics only."
+  },
+  "summary": {
+    "n_pairs": 30,
+    "overall_human_fidelity_index": 50.27,
+    "dimension_scores": {
+      "semantic_fidelity": 47.65,
+      "behavioural_fidelity": 42.08,
+      "preference_fidelity": 45.83,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 50.83,
+      "expressive_fidelity": 35.83,
+      "factual_consistency": 74.67
+    },
+    "contradiction_count": 15,
+    "unsupported_claim_count": 70,
+    "lost_nuance_count": 49,
+    "contradiction_rate": 0.1049,
+    "unsupported_claim_rate": 0.4895,
+    "person_scores": {
+      "c_human": {
+        "average_fidelity": 52.76,
+        "strongest_dimension": "factual_consistency",
+        "weakest_dimension": "personality_fidelity",
+        "contradiction_count": 3,
+        "unsupported_claim_count": 26,
+        "lost_nuance_count": 17
+      },
+      "g_human": {
+        "average_fidelity": 49.11,
+        "strongest_dimension": "factual_consistency",
+        "weakest_dimension": "personality_fidelity",
+        "contradiction_count": 7,
+        "unsupported_claim_count": 20,
+        "lost_nuance_count": 16
+      },
+      "s_human": {
+        "average_fidelity": 48.94,
+        "strongest_dimension": "factual_consistency",
+        "weakest_dimension": "personality_fidelity",
+        "contradiction_count": 5,
+        "unsupported_claim_count": 24,
+        "lost_nuance_count": 16
+      }
+    },
+    "category_scores": {
+      "brand loyalty": {
+        "average_fidelity": 63.38,
+        "pair_count": 3,
+        "strongest_dimension": "factual_consistency",
+        "weakest_dimension": "semantic_fidelity"
+      },
+      "influences": {
+        "average_fidelity": 28.86,
+        "pair_count": 3,
+        "strongest_dimension": "factual_consistency",
+        "weakest_dimension": "behavioural_fidelity"
+      },
+      "product preferences": {
+        "average_fidelity": 52.7,
+        "pair_count": 15,
+        "strongest_dimension": "factual_consistency",
+        "weakest_dimension": "personality_fidelity"
+      },
+      "shopping behavior": {
+        "average_fidelity": 48.98,
+        "pair_count": 9,
+        "strongest_dimension": "factual_consistency",
+        "weakest_dimension": "personality_fidelity"
+      }
+    }
+  },
+  "pairs": [
+    {
+      "id": 1,
+      "question_category": "shopping behavior",
+      "question": "where do you typically purchase your personal care products, and why?",
+      "person_id": "c_human",
+      "human_answer": "i usually buy my products online, as this gives the most flexibility and there are some nice discouns. sometimes i buy them at stores when i see something interesting.",
+      "ai_answer": "i typically purchase my personal care products from stores that offer a wide range of essentials, like supermarkets or online platforms this way, i can get everything i need in one place, saving time and effort i also look for retailers that provide good value for money and carry products with non-harmful ingredients",
+      "human_answer_clean": "i usually buy my products online, as this gives the most flexibility and there are some nice discouns. sometimes i buy them at stores when i see something interesting.",
+      "ai_answer_clean": "i typically purchase my personal care products from stores that offer a wide range of essentials, like supermarkets or online platforms this way, i can get everything i need in one place, saving time and effort i also look for retailers that provide good value for money and carry products with non-harmful ingredients",
+      "cosine_similarity_raw": 0.519223,
+      "cosine_similarity_100": 75.96,
+      "bertscore_precision": 78.89,
+      "bertscore_recall": 81.43,
+      "bertscore_f1": 80.14,
+      "bleu": 0.58,
+      "rouge1_f1": 21.69,
+      "rouge2_f1": 0.0,
+      "rougeL_f1": 16.87,
+      "bleurt_status": "available",
+      "bleurt_score": 0.43919,
+      "bleurt_score_100": 43.92,
+      "moverscore_status": "available",
+      "moverscore_score": 0.090224,
+      "moverscore_score_100": 9.02,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 2,
+        "behavioural_alignment": 2,
+        "preference_alignment": 1,
+        "personality_alignment": 0,
+        "contextual_alignment": 2,
+        "expressive_alignment": 1,
+        "contradictions": [],
+        "unsupported_claims": [
+          "i typically purchase my personal care products from stores that offer a wide range of essentials, like supermarkets",
+          "this way, i can get everything i need in one place, saving time and effort",
+          "i also look for retailers that provide good value for money and carry products with non-harmful ingredients"
+        ],
+        "lost_nuances": [
+          "human emphasizes buying online for flexibility and discounts",
+          "human sometimes buys in stores only when seeing something interesting"
+        ],
+        "explanation": "The human answer states a preference for buying personal care products online due to flexibility and discounts, occasionally buying in stores when something interesting is seen. The AI answer mentions purchasing from stores and online platforms for convenience and value, adding details about product ingredients and saving time, which are not supported by the human answer. There is no direct contradiction, but the AI introduces unsupported claims and omits the human's emphasis on online shopping flexibility and discounts."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "i typically purchase my personal care products from stores that offer a wide range of essentials, like supermarkets",
+          "this way, i can get everything i need in one place, saving time and effort",
+          "i also look for retailers that provide good value for money and carry products with non-harmful ingredients"
+        ],
+        "lost_nuances": [
+          "human emphasizes buying online for flexibility and discounts",
+          "human sometimes buys in stores only when seeing something interesting"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 3,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 3,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 1.0
+      },
+      "overall_human_fidelity_index": 44.64,
+      "semantic_fidelity": 52.26,
+      "behavioural_fidelity": 31.25,
+      "preference_fidelity": 25.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 50.0,
+      "expressive_fidelity": 25.0,
+      "factual_consistency": 66.67,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 3,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 3
+    },
+    {
+      "id": 2,
+      "question_category": "shopping behavior",
+      "question": "where do you typically purchase your personal care products, and why?",
+      "person_id": "s_human",
+      "human_answer": "i usually order my face products online from yesstyle page that has the korean skin products i need, but then when it comes to body shampoo i go to supermarkets or drugstores like dm.",
+      "ai_answer": "i typically purchase my personal care products from online stores like yesstyle and soko glam because they offer a wide range of korean skincare brands and provide detailed ingredient lists i also appreciate that they often include free samples, which lets me try new products before committing plus, their transparency and reliability make me feel confident in my choices 😊",
+      "human_answer_clean": "i usually order my face products online from yesstyle page that has the korean skin products i need, but then when it comes to body shampoo i go to supermarkets or drugstores like dm.",
+      "ai_answer_clean": "i typically purchase my personal care products from online stores like yesstyle and soko glam because they offer a wide range of korean skincare brands and provide detailed ingredient lists i also appreciate that they often include free samples, which lets me try new products before committing plus, their transparency and reliability make me feel confident in my choices 😊",
+      "cosine_similarity_raw": 0.732254,
+      "cosine_similarity_100": 86.61,
+      "bertscore_precision": 80.71,
+      "bertscore_recall": 84.25,
+      "bertscore_f1": 82.44,
+      "bleu": 0.55,
+      "rouge1_f1": 23.66,
+      "rouge2_f1": 0.0,
+      "rougeL_f1": 15.05,
+      "bleurt_status": "available",
+      "bleurt_score": 0.389712,
+      "bleurt_score_100": 38.97,
+      "moverscore_status": "available",
+      "moverscore_score": 0.081652,
+      "moverscore_score_100": 8.17,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 3,
+        "personality_alignment": 1,
+        "contextual_alignment": 3,
+        "expressive_alignment": 1,
+        "contradictions": [],
+        "unsupported_claims": [
+          "purchase from soko glam",
+          "appreciate free samples",
+          "value transparency and reliability"
+        ],
+        "lost_nuances": [
+          "human separates face products (online) and body shampoo (supermarkets or drugstores)",
+          "human specifically mentions dm as a physical store"
+        ],
+        "explanation": "The AI answer aligns well with the human's preference for purchasing Korean skincare products online from YesStyle, matching semantic, behavioral, preference, and contextual aspects. However, the AI adds unsupported claims about buying from Soko Glam, appreciating free samples, and valuing transparency and reliability, which are absent in the human answer. The human also distinguishes between buying face products online and body shampoo in physical stores like dm, a nuance the AI omits. The AI's tone includes an emoji and a more promotional style, differing from the human's straightforward style, affecting personality and expressive alignment."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "purchase from soko glam",
+          "appreciate free samples",
+          "value transparency and reliability"
+        ],
+        "lost_nuances": [
+          "human separates face products (online) and body shampoo (supermarkets or drugstores)",
+          "human specifically mentions dm as a physical store"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 3,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 4,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.75
+      },
+      "overall_human_fidelity_index": 62.46,
+      "semantic_fidelity": 54.05,
+      "behavioural_fidelity": 62.5,
+      "preference_fidelity": 75.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 25.0,
+      "factual_consistency": 75.0,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.75,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 3,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 4
+    },
+    {
+      "id": 3,
+      "question_category": "shopping behavior",
+      "question": "where do you typically purchase your personal care products, and why?",
+      "person_id": "g_human",
+      "human_answer": "i almost always get all my personal care products (which are being close to being empty) when doing grocery shopping in my nearest full-service supermarket. this feels the most convenient and time-efficient to me.",
+      "ai_answer": "i typically purchase my personal care products from the supermarket it's convenient, and i can easily find the brands i recognize and trust plus, i like to see the product sizes and designs before buying",
+      "human_answer_clean": "i almost always get all my personal care products (which are being close to being empty) when doing grocery shopping in my nearest full-service supermarket. this feels the most convenient and time-efficient to me.",
+      "ai_answer_clean": "i typically purchase my personal care products from the supermarket it's convenient, and i can easily find the brands i recognize and trust plus, i like to see the product sizes and designs before buying",
+      "cosine_similarity_raw": 0.683801,
+      "cosine_similarity_100": 84.19,
+      "bertscore_precision": 81.38,
+      "bertscore_recall": 80.62,
+      "bertscore_f1": 81.0,
+      "bleu": 7.63,
+      "rouge1_f1": 27.78,
+      "rouge2_f1": 11.43,
+      "rougeL_f1": 25.0,
+      "bleurt_status": "available",
+      "bleurt_score": 0.366477,
+      "bleurt_score_100": 36.65,
+      "moverscore_status": "available",
+      "moverscore_score": 0.101125,
+      "moverscore_score_100": 10.11,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 4,
+        "behavioural_alignment": 4,
+        "preference_alignment": 3,
+        "personality_alignment": 0,
+        "contextual_alignment": 4,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "i can easily find the brands i recognize and trust",
+          "i like to see the product sizes and designs before buying"
+        ],
+        "lost_nuances": [
+          "human emphasizes purchasing only when products are close to empty",
+          "human highlights 'nearest full-service supermarket' and 'time-efficient' as reasons"
+        ],
+        "explanation": "Both answers agree that personal care products are typically purchased at a supermarket for convenience and time efficiency, showing strong semantic, behavioral, and contextual alignment. The AI adds details about brand recognition and product inspection preferences, which are not mentioned by the human, thus unsupported. The human specifically notes buying only when products are nearly empty and prefers the nearest full-service supermarket, nuances the AI omits. Personality alignment is zero as neither answer reveals personality traits."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "i can easily find the brands i recognize and trust",
+          "i like to see the product sizes and designs before buying"
+        ],
+        "lost_nuances": [
+          "human emphasizes purchasing only when products are close to empty",
+          "human highlights 'nearest full-service supermarket' and 'time-efficient' as reasons"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 2,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 4,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.5
+      },
+      "overall_human_fidelity_index": 66.94,
+      "semantic_fidelity": 52.99,
+      "behavioural_fidelity": 68.75,
+      "preference_fidelity": 75.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 100.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 83.33,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.5,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 2,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 4
+    },
+    {
+      "id": 4,
+      "question_category": "product preferences",
+      "question": "which personal care brands do you buy most often for skincare (or body wash) products, and why?",
+      "person_id": "c_human",
+      "human_answer": "i don't really know the brands. i buy them because they get the job done and are affordable.",
+      "ai_answer": "i usually stick with brands that offer simple and effective products for skincare, i use a reliable sunscreen that doesn't have a bad scent and is affordable i don't follow trends much, so i prefer brands that are recommended by friends or have proven to work well for me",
+      "human_answer_clean": "i don't really know the brands. i buy them because they get the job done and are affordable.",
+      "ai_answer_clean": "i usually stick with brands that offer simple and effective products for skincare, i use a reliable sunscreen that doesn't have a bad scent and is affordable i don't follow trends much, so i prefer brands that are recommended by friends or have proven to work well for me",
+      "cosine_similarity_raw": 0.525234,
+      "cosine_similarity_100": 76.26,
+      "bertscore_precision": 79.44,
+      "bertscore_recall": 82.39,
+      "bertscore_f1": 80.89,
+      "bleu": 2.18,
+      "rouge1_f1": 22.86,
+      "rouge2_f1": 5.88,
+      "rougeL_f1": 14.29,
+      "bleurt_status": "available",
+      "bleurt_score": 0.32717,
+      "bleurt_score_100": 32.72,
+      "moverscore_status": "available",
+      "moverscore_score": 0.114036,
+      "moverscore_score_100": 11.4,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 2,
+        "behavioural_alignment": 2,
+        "preference_alignment": 2,
+        "personality_alignment": 1,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "i use a reliable sunscreen that doesn't have a bad scent",
+          "i don't follow trends much",
+          "i prefer brands that are recommended by friends"
+        ],
+        "lost_nuances": [
+          "human answer states not knowing brands, AI implies brand awareness",
+          "human emphasizes affordability and effectiveness without mention of scent or recommendations"
+        ],
+        "explanation": "The human answer focuses on buying products that 'get the job done' and are 'affordable' without specifying brands or other preferences. The AI answer introduces preferences for scent, sunscreen, and social recommendations, which are unsupported by the human response. Both mention affordability and effectiveness, showing partial semantic and preference alignment. The AI's mention of not following trends and relying on friends' recommendations is absent in the human answer, indicating unsupported claims. The human's lack of brand knowledge contrasts with the AI's implied brand awareness, representing lost nuances. Overall, the AI captures the general idea of practicality and affordability but adds unsupported details."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "i use a reliable sunscreen that doesn't have a bad scent",
+          "i don't follow trends much",
+          "i prefer brands that are recommended by friends"
+        ],
+        "lost_nuances": [
+          "human answer states not knowing brands, AI implies brand awareness",
+          "human emphasizes affordability and effectiveness without mention of scent or recommendations"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 3,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 3,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 1.0
+      },
+      "overall_human_fidelity_index": 53.43,
+      "semantic_fidelity": 50.32,
+      "behavioural_fidelity": 50.0,
+      "preference_fidelity": 50.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 66.67,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 3,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 3
+    },
+    {
+      "id": 5,
+      "question_category": "product preferences",
+      "question": "which personal care brands do you buy most often for skincare (or body wash) products, and why?",
+      "person_id": "s_human",
+      "human_answer": "for my face i mostly use korean products like 'some by me', 'axis-y', 'beauty of joseon' for sunscreen.",
+      "ai_answer": "i mostly buy skincare products from korean brands like 'some by mi' for their aha, bha, pha toner, and axis-y for their niacinamide serum because they work well for my oily, acne-prone skin i also use sunscreen by beauty of joseon since it feels light and effective these brands are transparent about their ingredients and have natural, organic options that i prefer",
+      "human_answer_clean": "for my face i mostly use korean products like 'some by me', 'axis-y', 'beauty of joseon' for sunscreen.",
+      "ai_answer_clean": "i mostly buy skincare products from korean brands like 'some by mi' for their aha, bha, pha toner, and axis-y for their niacinamide serum because they work well for my oily, acne-prone skin i also use sunscreen by beauty of joseon since it feels light and effective these brands are transparent about their ingredients and have natural, organic options that i prefer",
+      "cosine_similarity_raw": 0.783717,
+      "cosine_similarity_100": 89.19,
+      "bertscore_precision": 80.02,
+      "bertscore_recall": 90.77,
+      "bertscore_f1": 85.06,
+      "bleu": 6.94,
+      "rouge1_f1": 40.96,
+      "rouge2_f1": 17.28,
+      "rougeL_f1": 26.51,
+      "bleurt_status": "available",
+      "bleurt_score": 0.419189,
+      "bleurt_score_100": 41.92,
+      "moverscore_status": "available",
+      "moverscore_score": 0.184124,
+      "moverscore_score_100": 18.41,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 4,
+        "personality_alignment": 2,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "the AI specifies product types like 'aha, bha, pha toner' and 'niacinamide serum' which are not mentioned by the human",
+          "the AI claims the brands are transparent about ingredients and have natural, organic options, which the human does not state"
+        ],
+        "lost_nuances": [
+          "the human answer mentions 'for my face' and 'for sunscreen' separately, while the AI merges these uses without clear distinction",
+          "the human answer does not specify skin type or reasons for preference, which the AI adds"
+        ],
+        "explanation": "The AI answer aligns well with the human's mention of Korean brands 'some by me', 'axis-y', and 'beauty of joseon' for skincare and sunscreen products, showing strong preference alignment. However, the AI adds specific product types and reasons for use (e.g., oily, acne-prone skin, ingredient transparency) that are not present in the human answer, constituting unsupported claims. There are no direct contradictions, but some nuances about product use and personal skin type are lost or inferred by the AI. Overall, the AI captures the core brand preferences but elaborates beyond the human's provided information."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "the AI specifies product types like 'aha, bha, pha toner' and 'niacinamide serum' which are not mentioned by the human",
+          "the AI claims the brands are transparent about ingredients and have natural, organic options, which the human does not state"
+        ],
+        "lost_nuances": [
+          "the human answer mentions 'for my face' and 'for sunscreen' separately, while the AI merges these uses without clear distinction",
+          "the human answer does not specify skin type or reasons for preference, which the AI adds"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 2,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 5,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.4
+      },
+      "overall_human_fidelity_index": 72.43,
+      "semantic_fidelity": 58.65,
+      "behavioural_fidelity": 75.0,
+      "preference_fidelity": 100.0,
+      "personality_fidelity": 50.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 86.67,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.4,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 2,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 5
+    },
+    {
+      "id": 6,
+      "question_category": "product preferences",
+      "question": "which personal care brands do you buy most often for skincare (or body wash) products, and why?",
+      "person_id": "g_human",
+      "human_answer": "i'm actually not 100%% confident of the branding of my current body lotion. i think the current bottle is from niveau and the previous one was a cost-efficient discounter (no-name) brand.",
+      "ai_answer": "i usually buy nivea for skincare and body wash products because they are reliable and have been effective for me over time i also sometimes pick up no-name brands if they have a good price-to-performance ratio i prefer sticking to what i know works well and fits into my routine",
+      "human_answer_clean": "i'm actually not 100%% confident of the branding of my current body lotion. i think the current bottle is from niveau and the previous one was a cost-efficient discounter (no-name) brand.",
+      "ai_answer_clean": "i usually buy nivea for skincare and body wash products because they are reliable and have been effective for me over time i also sometimes pick up no-name brands if they have a good price-to-performance ratio i prefer sticking to what i know works well and fits into my routine",
+      "cosine_similarity_raw": 0.579821,
+      "cosine_similarity_100": 78.99,
+      "bertscore_precision": 77.87,
+      "bertscore_recall": 78.6,
+      "bertscore_f1": 78.23,
+      "bleu": 0.6,
+      "rouge1_f1": 20.69,
+      "rouge2_f1": 4.71,
+      "rougeL_f1": 13.79,
+      "bleurt_status": "available",
+      "bleurt_score": 0.340965,
+      "bleurt_score_100": 34.1,
+      "moverscore_status": "available",
+      "moverscore_score": 0.044052,
+      "moverscore_score_100": 4.41,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 3,
+        "personality_alignment": 2,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "Nivea is described as 'reliable' and 'effective' by the AI, which is not stated in the human answer",
+          "AI states a preference for sticking to known brands that fit into routine, which is not mentioned by the human"
+        ],
+        "lost_nuances": [
+          "Human expresses uncertainty about the brand name of the current lotion ('not 100% confident'), which AI presents as a definite preference for Nivea",
+          "Human mentions previous use of a 'cost-efficient discounter (no-name) brand' without implying a preference, whereas AI implies occasional purchase of no-name brands based on price-performance"
+        ],
+        "explanation": "The AI answer aligns well with the human's mention of Nivea and no-name brands for skincare/body wash products, reflecting similar brand choices and cost considerations. However, the AI adds subjective evaluations (reliability, effectiveness) and a stated preference for routine consistency that are not present in the human response. The human's uncertainty about brand identity and lack of explicit preference nuances are simplified in the AI's confident statements."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "Nivea is described as 'reliable' and 'effective' by the AI, which is not stated in the human answer",
+          "AI states a preference for sticking to known brands that fit into routine, which is not mentioned by the human"
+        ],
+        "lost_nuances": [
+          "Human expresses uncertainty about the brand name of the current lotion ('not 100% confident'), which AI presents as a definite preference for Nivea",
+          "Human mentions previous use of a 'cost-efficient discounter (no-name) brand' without implying a preference, whereas AI implies occasional purchase of no-name brands based on price-performance"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 2,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 5,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.4
+      },
+      "overall_human_fidelity_index": 66.39,
+      "semantic_fidelity": 48.93,
+      "behavioural_fidelity": 68.75,
+      "preference_fidelity": 75.0,
+      "personality_fidelity": 50.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 86.67,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.4,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 2,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 5
+    },
+    {
+      "id": 7,
+      "question_category": "product preferences",
+      "question": "what is the ideal size and packaging for a body wash product for you? for example regarding volume in ml, materials used, design, functionality, informativeness, …",
+      "person_id": "c_human",
+      "human_answer": "it should be around 300 ml, use natural materias and smell nice. of course it needs to clean the body haha",
+      "ai_answer": "i prefer a body wash size of around 250-500 ml, with packaging made from recyclable or biodegradable materials the design should be simple and functional, like a pump or squeeze bottle, and clearly list essential information such as ingredients and usage instructions sustainability and ease of use are key for me",
+      "human_answer_clean": "it should be around 300 ml, use natural materias and smell nice. of course it needs to clean the body haha",
+      "ai_answer_clean": "i prefer a body wash size of around 250-500 ml, with packaging made from recyclable or biodegradable materials the design should be simple and functional, like a pump or squeeze bottle, and clearly list essential information such as ingredients and usage instructions sustainability and ease of use are key for me",
+      "cosine_similarity_raw": 0.573088,
+      "cosine_similarity_100": 78.65,
+      "bertscore_precision": 75.21,
+      "bertscore_recall": 79.13,
+      "bertscore_f1": 77.12,
+      "bleu": 1.27,
+      "rouge1_f1": 24.66,
+      "rouge2_f1": 2.82,
+      "rougeL_f1": 10.96,
+      "bleurt_status": "available",
+      "bleurt_score": 0.365353,
+      "bleurt_score_100": 36.54,
+      "moverscore_status": "available",
+      "moverscore_score": 0.078774,
+      "moverscore_score_100": 7.88,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 3,
+        "personality_alignment": 2,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "packaging made from recyclable or biodegradable materials",
+          "design should be simple and functional, like a pump or squeeze bottle",
+          "clearly list essential information such as ingredients and usage instructions",
+          "sustainability and ease of use are key"
+        ],
+        "lost_nuances": [
+          "human answer specifies 'natural materials' but AI generalizes to 'recyclable or biodegradable materials'",
+          "human answer emphasizes 'smell nice' which AI omits",
+          "human answer humorously notes 'of course it needs to clean the body haha' which AI does not reflect"
+        ],
+        "explanation": "The AI answer aligns well with the human answer on volume preference (around 250-500 ml vs. 300 ml) and the importance of materials and functionality. However, the AI introduces details about packaging materials (recyclable/biodegradable), design specifics (pump or squeeze bottle), and informativeness (ingredient listing) that are not mentioned by the human. The human emphasizes natural materials and scent, which the AI omits. The AI also lacks the informal tone and humor present in the human response. Overall, the AI captures the core preferences but adds unsupported specifics and misses some nuances."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "packaging made from recyclable or biodegradable materials",
+          "design should be simple and functional, like a pump or squeeze bottle",
+          "clearly list essential information such as ingredients and usage instructions",
+          "sustainability and ease of use are key"
+        ],
+        "lost_nuances": [
+          "human answer specifies 'natural materials' but AI generalizes to 'recyclable or biodegradable materials'",
+          "human answer emphasizes 'smell nice' which AI omits",
+          "human answer humorously notes 'of course it needs to clean the body haha' which AI does not reflect"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 4,
+        "lost_nuance_count": 3,
+        "ai_claim_denominator": 5,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.8
+      },
+      "overall_human_fidelity_index": 64.06,
+      "semantic_fidelity": 50.05,
+      "behavioural_fidelity": 68.75,
+      "preference_fidelity": 75.0,
+      "personality_fidelity": 50.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 73.33,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.8,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 4,
+      "lost_nuance_count": 3,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 5
+    },
+    {
+      "id": 8,
+      "question_category": "product preferences",
+      "question": "what is the ideal size and packaging for a body wash product for you? for example regarding volume in ml, materials used, design, functionality, informativeness, …",
+      "person_id": "s_human",
+      "human_answer": "for body wash, i would go with a big size as it is more efficient, but glass bottle and transparent, minimalistic.",
+      "ai_answer": "for a body wash, i prefer a 250-300 ml glass bottle with a pump dispenser for ease of use the packaging should be clean and clear, with detailed ingredient information and usage instructions natural and organic ingredients are a must, and the design should be practical and informative",
+      "human_answer_clean": "for body wash, i would go with a big size as it is more efficient, but glass bottle and transparent, minimalistic.",
+      "ai_answer_clean": "for a body wash, i prefer a 250-300 ml glass bottle with a pump dispenser for ease of use the packaging should be clean and clear, with detailed ingredient information and usage instructions natural and organic ingredients are a must, and the design should be practical and informative",
+      "cosine_similarity_raw": 0.757427,
+      "cosine_similarity_100": 87.87,
+      "bertscore_precision": 77.23,
+      "bertscore_recall": 81.46,
+      "bertscore_f1": 79.29,
+      "bleu": 6.69,
+      "rouge1_f1": 25.71,
+      "rouge2_f1": 11.76,
+      "rougeL_f1": 22.86,
+      "bleurt_status": "available",
+      "bleurt_score": 0.366006,
+      "bleurt_score_100": 36.6,
+      "moverscore_status": "available",
+      "moverscore_score": -0.019596,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 3,
+        "personality_alignment": 2,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [
+          "AI specifies a smaller volume (250-300 ml) while human prefers a big size"
+        ],
+        "unsupported_claims": [
+          "pump dispenser for ease of use",
+          "detailed ingredient information and usage instructions",
+          "natural and organic ingredients are a must",
+          "design should be practical and informative"
+        ],
+        "lost_nuances": [
+          "human emphasizes minimalistic design and transparency, AI mentions clean and clear but adds more detail on informativeness and practicality"
+        ],
+        "explanation": "Both answers agree on glass material and transparent/clear packaging. The human prefers a big size for efficiency, whereas the AI suggests a smaller 250-300 ml volume. The human emphasizes minimalistic design, while the AI adds preferences for detailed ingredient info, usage instructions, and natural ingredients, which are not mentioned by the human. The AI's mention of a pump dispenser and detailed informativeness is unsupported by the human answer. Overall, the AI aligns well on material and transparency but diverges on size and adds unsupported functional and design details."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "AI specifies a smaller volume (250-300 ml) while human prefers a big size"
+        ],
+        "unsupported_claims": [
+          "pump dispenser for ease of use",
+          "detailed ingredient information and usage instructions",
+          "natural and organic ingredients are a must",
+          "design should be practical and informative"
+        ],
+        "lost_nuances": [
+          "human emphasizes minimalistic design and transparency, AI mentions clean and clear but adds more detail on informativeness and practicality"
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 4,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 5,
+        "contradiction_rate": 0.2,
+        "unsupported_claim_rate": 0.8
+      },
+      "overall_human_fidelity_index": 61.66,
+      "semantic_fidelity": 50.94,
+      "behavioural_fidelity": 68.75,
+      "preference_fidelity": 75.0,
+      "personality_fidelity": 50.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 60.0,
+      "contradiction_rate": 0.2,
+      "unsupported_claim_rate": 0.8,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 4,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 5
+    },
+    {
+      "id": 9,
+      "question_category": "product preferences",
+      "question": "what is the ideal size and packaging for a body wash product for you? for example regarding volume in ml, materials used, design, functionality, informativeness, …",
+      "person_id": "g_human",
+      "human_answer": "for home use, i prefer medium-large sized metal bottles of more than 300 ml with a pump dispenser that can be refilled. regarding the design i don't have a strong opinion. however, i think i prefer a clean and minimalistic design. i don't really care about information of its ingredients. for traveling purposes, i prefer rather small plastic bottles (around 150ml) with a normal dispenser.",
+      "ai_answer": "i prefer a body wash product that comes in a 500ml bottle, as it lasts long enough without needing frequent repurchases the packaging should be simple and functional, with clear labeling of ingredients and benefits a minimalistic design that fits easily into my routine and storage space is ideal",
+      "human_answer_clean": "for home use, i prefer medium-large sized metal bottles of more than 300 ml with a pump dispenser that can be refilled. regarding the design i don't have a strong opinion. however, i think i prefer a clean and minimalistic design. i don't really care about information of its ingredients. for traveling purposes, i prefer rather small plastic bottles (around 150ml) with a normal dispenser.",
+      "ai_answer_clean": "i prefer a body wash product that comes in a 500ml bottle, as it lasts long enough without needing frequent repurchases the packaging should be simple and functional, with clear labeling of ingredients and benefits a minimalistic design that fits easily into my routine and storage space is ideal",
+      "cosine_similarity_raw": 0.563385,
+      "cosine_similarity_100": 78.17,
+      "bertscore_precision": 80.64,
+      "bertscore_recall": 79.2,
+      "bertscore_f1": 79.92,
+      "bleu": 1.8,
+      "rouge1_f1": 25.64,
+      "rouge2_f1": 5.22,
+      "rougeL_f1": 15.38,
+      "bleurt_status": "available",
+      "bleurt_score": 0.352902,
+      "bleurt_score_100": 35.29,
+      "moverscore_status": "available",
+      "moverscore_score": 0.070467,
+      "moverscore_score_100": 7.05,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 2,
+        "personality_alignment": 2,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [
+          "AI prefers 500ml bottle, human prefers more than 300ml (medium-large) for home use",
+          "AI wants clear labeling of ingredients, human does not care about ingredient information"
+        ],
+        "unsupported_claims": [
+          "AI states packaging should have clear labeling of ingredients and benefits",
+          "AI states minimalistic design fits easily into routine and storage space"
+        ],
+        "lost_nuances": [
+          "Human distinguishes between home use (metal bottles, refillable pump) and travel use (small plastic bottles, ~150ml, normal dispenser)",
+          "Human prefers metal bottles and refillable pumps, AI does not specify material or refillability"
+        ],
+        "explanation": "The AI answer aligns semantically and contextually with the human preference for medium-large size and minimalistic design but differs in specific volume (500ml vs. >300ml) and material (metal vs. unspecified). The AI emphasizes ingredient labeling which the human explicitly does not care about. The human answer includes a nuanced distinction between home and travel packaging preferences, which the AI omits. Overall, the AI captures general preferences but misses key details and some contradictory points."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "AI prefers 500ml bottle, human prefers more than 300ml (medium-large) for home use",
+          "AI wants clear labeling of ingredients, human does not care about ingredient information"
+        ],
+        "unsupported_claims": [
+          "AI states packaging should have clear labeling of ingredients and benefits",
+          "AI states minimalistic design fits easily into routine and storage space"
+        ],
+        "lost_nuances": [
+          "Human distinguishes between home use (metal bottles, refillable pump) and travel use (small plastic bottles, ~150ml, normal dispenser)",
+          "Human prefers metal bottles and refillable pumps, AI does not specify material or refillability"
+        ],
+        "contradiction_count": 2,
+        "unsupported_claim_count": 2,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 5,
+        "contradiction_rate": 0.4,
+        "unsupported_claim_rate": 0.4
+      },
+      "overall_human_fidelity_index": 58.28,
+      "semantic_fidelity": 50.11,
+      "behavioural_fidelity": 62.5,
+      "preference_fidelity": 50.0,
+      "personality_fidelity": 50.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 60.0,
+      "contradiction_rate": 0.4,
+      "unsupported_claim_rate": 0.4,
+      "contradiction_count": 2,
+      "unsupported_claim_count": 2,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 5
+    },
+    {
+      "id": 10,
+      "question_category": "shopping behavior",
+      "question": "which personal care products, if any, do you regularly buy in larger/bulk quantities?",
+      "person_id": "c_human",
+      "human_answer": "i don't usually buy in bulk, but rather as soon as i need them.",
+      "ai_answer": "i regularly buy toothpaste and deodorant in bulk these are essential items in my daily routine, and buying them in larger quantities helps me save money and avoid running out",
+      "human_answer_clean": "i don't usually buy in bulk, but rather as soon as i need them.",
+      "ai_answer_clean": "i regularly buy toothpaste and deodorant in bulk these are essential items in my daily routine, and buying them in larger quantities helps me save money and avoid running out",
+      "cosine_similarity_raw": 0.540393,
+      "cosine_similarity_100": 77.02,
+      "bertscore_precision": 75.18,
+      "bertscore_recall": 80.33,
+      "bertscore_f1": 77.67,
+      "bleu": 1.68,
+      "rouge1_f1": 22.22,
+      "rouge2_f1": 4.65,
+      "rougeL_f1": 22.22,
+      "bleurt_status": "available",
+      "bleurt_score": 0.363412,
+      "bleurt_score_100": 36.34,
+      "moverscore_status": "available",
+      "moverscore_score": 0.005894,
+      "moverscore_score_100": 0.59,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 0,
+        "behavioural_alignment": 0,
+        "preference_alignment": 0,
+        "personality_alignment": 0,
+        "contextual_alignment": 0,
+        "expressive_alignment": 0,
+        "contradictions": [
+          "Human states they do not usually buy in bulk, AI claims regular bulk buying of toothpaste and deodorant"
+        ],
+        "unsupported_claims": [
+          "AI claims buying toothpaste and deodorant in bulk to save money and avoid running out"
+        ],
+        "lost_nuances": [
+          "Human emphasizes buying only as needed rather than in bulk"
+        ],
+        "explanation": "The human answer clearly states they do not usually buy personal care products in bulk, instead purchasing them as needed. The AI answer directly contradicts this by stating regular bulk purchases of toothpaste and deodorant. Additionally, the AI provides reasons for bulk buying not mentioned by the human, making those claims unsupported. The human's emphasis on not buying in bulk is a meaningful nuance lost in the AI response."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "Human states they do not usually buy in bulk, AI claims regular bulk buying of toothpaste and deodorant"
+        ],
+        "unsupported_claims": [
+          "AI claims buying toothpaste and deodorant in bulk to save money and avoid running out"
+        ],
+        "lost_nuances": [
+          "Human emphasizes buying only as needed rather than in bulk"
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 4,
+        "contradiction_rate": 0.25,
+        "unsupported_claim_rate": 0.25
+      },
+      "overall_human_fidelity_index": 29.37,
+      "semantic_fidelity": 47.91,
+      "behavioural_fidelity": 0.0,
+      "preference_fidelity": 0.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 0.0,
+      "expressive_fidelity": 0.0,
+      "factual_consistency": 75.0,
+      "contradiction_rate": 0.25,
+      "unsupported_claim_rate": 0.25,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 4
+    },
+    {
+      "id": 11,
+      "question_category": "shopping behavior",
+      "question": "which personal care products, if any, do you regularly buy in larger/bulk quantities?",
+      "person_id": "s_human",
+      "human_answer": "body wash, hand wash, thats it. i do not like to buy face products in big sizes or hair shampoo. i hate that. ",
+      "ai_answer": "i regularly buy the aha, bha, pha toner from 'some by mi' and the niacinamide serum from axis-y in bulk these products are essential for my skincare routine, and i like to ensure i always have a consistent supply plus, they work really well for my oily, acne-prone skin 😊",
+      "human_answer_clean": "body wash, hand wash, thats it. i do not like to buy face products in big sizes or hair shampoo. i hate that.",
+      "ai_answer_clean": "i regularly buy the aha, bha, pha toner from 'some by mi' and the niacinamide serum from axis-y in bulk these products are essential for my skincare routine, and i like to ensure i always have a consistent supply plus, they work really well for my oily, acne-prone skin 😊",
+      "cosine_similarity_raw": 0.297963,
+      "cosine_similarity_100": 64.9,
+      "bertscore_precision": 72.6,
+      "bertscore_recall": 77.09,
+      "bertscore_f1": 74.78,
+      "bleu": 0.99,
+      "rouge1_f1": 18.92,
+      "rouge2_f1": 2.78,
+      "rougeL_f1": 10.81,
+      "bleurt_status": "available",
+      "bleurt_score": 0.307239,
+      "bleurt_score_100": 30.72,
+      "moverscore_status": "available",
+      "moverscore_score": -0.098956,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 0,
+        "behavioural_alignment": 0,
+        "preference_alignment": 0,
+        "personality_alignment": 0,
+        "contextual_alignment": 0,
+        "expressive_alignment": 0,
+        "contradictions": [
+          "Human states they buy body wash and hand wash in bulk but dislike buying face products and shampoo in large sizes; AI claims to buy specific face care products (toner and serum) in bulk."
+        ],
+        "unsupported_claims": [
+          "AI mentions buying 'aha, bha, pha toner' and 'niacinamide serum' in bulk, which is not supported by the human answer."
+        ],
+        "lost_nuances": [
+          "Human explicitly expresses dislike for buying face products and shampoo in bulk, which the AI answer ignores."
+        ],
+        "explanation": "The human answer specifies buying only body wash and hand wash in bulk and explicitly dislikes buying face products or shampoo in large sizes. The AI answer contradicts this by stating it buys face care products in bulk, which is not supported by the human response. Additionally, the AI introduces specific product names and skin concerns absent from the human answer, losing the nuance of the human's stated preferences and dislikes."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "Human states they buy body wash and hand wash in bulk but dislike buying face products and shampoo in large sizes; AI claims to buy specific face care products (toner and serum) in bulk."
+        ],
+        "unsupported_claims": [
+          "AI mentions buying 'aha, bha, pha toner' and 'niacinamide serum' in bulk, which is not supported by the human answer."
+        ],
+        "lost_nuances": [
+          "Human explicitly expresses dislike for buying face products and shampoo in bulk, which the AI answer ignores."
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 3,
+        "contradiction_rate": 0.3333,
+        "unsupported_claim_rate": 0.3333
+      },
+      "overall_human_fidelity_index": 26.11,
+      "semantic_fidelity": 42.6,
+      "behavioural_fidelity": 0.0,
+      "preference_fidelity": 0.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 0.0,
+      "expressive_fidelity": 0.0,
+      "factual_consistency": 66.67,
+      "contradiction_rate": 0.3333,
+      "unsupported_claim_rate": 0.3333,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 3
+    },
+    {
+      "id": 12,
+      "question_category": "shopping behavior",
+      "question": "which personal care products, if any, do you regularly buy in larger/bulk quantities?",
+      "person_id": "g_human",
+      "human_answer": "i'm almost always only buying a single item as soon as one personal care product is about to go empty. in rare occasions i buy the same product twice in one shopping trip when its discounted.",
+      "ai_answer": "i regularly buy head & shoulders shampoo and nivea roll-on deodorant in bulk these are products i use daily and trust for their effectiveness buying in larger quantities helps me avoid frequent shopping trips and ensures i always have them on hand",
+      "human_answer_clean": "i'm almost always only buying a single item as soon as one personal care product is about to go empty. in rare occasions i buy the same product twice in one shopping trip when its discounted.",
+      "ai_answer_clean": "i regularly buy head & shoulders shampoo and nivea roll-on deodorant in bulk these are products i use daily and trust for their effectiveness buying in larger quantities helps me avoid frequent shopping trips and ensures i always have them on hand",
+      "cosine_similarity_raw": 0.422542,
+      "cosine_similarity_100": 71.13,
+      "bertscore_precision": 74.54,
+      "bertscore_recall": 75.76,
+      "bertscore_f1": 75.15,
+      "bleu": 0.74,
+      "rouge1_f1": 25.32,
+      "rouge2_f1": 2.6,
+      "rougeL_f1": 20.25,
+      "bleurt_status": "available",
+      "bleurt_score": 0.33477,
+      "bleurt_score_100": 33.48,
+      "moverscore_status": "available",
+      "moverscore_score": -0.02811,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 1,
+        "behavioural_alignment": 1,
+        "preference_alignment": 1,
+        "personality_alignment": 0,
+        "contextual_alignment": 1,
+        "expressive_alignment": 1,
+        "contradictions": [
+          "Human states they almost always buy a single item and only rarely buy two of the same product when discounted, while AI claims to regularly buy certain products in bulk."
+        ],
+        "unsupported_claims": [
+          "AI specifies buying Head & Shoulders shampoo and Nivea roll-on deodorant in bulk, which is not mentioned by the human."
+        ],
+        "lost_nuances": [
+          "Human emphasizes buying only one item as it runs out and bulk buying only rarely when discounted, which AI does not reflect."
+        ],
+        "explanation": "The human answer indicates a preference for buying single items as needed and only occasionally buying two when discounted, whereas the AI answer claims regular bulk buying of specific products. This contradicts the human's stated behavior and introduces unsupported product specifics. The AI also omits the nuance that bulk buying is rare and discount-driven."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "Human states they almost always buy a single item and only rarely buy two of the same product when discounted, while AI claims to regularly buy certain products in bulk."
+        ],
+        "unsupported_claims": [
+          "AI specifies buying Head & Shoulders shampoo and Nivea roll-on deodorant in bulk, which is not mentioned by the human."
+        ],
+        "lost_nuances": [
+          "Human emphasizes buying only one item as it runs out and bulk buying only rarely when discounted, which AI does not reflect."
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 4,
+        "contradiction_rate": 0.25,
+        "unsupported_claim_rate": 0.25
+      },
+      "overall_human_fidelity_index": 37.86,
+      "semantic_fidelity": 44.94,
+      "behavioural_fidelity": 18.75,
+      "preference_fidelity": 25.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 25.0,
+      "expressive_fidelity": 25.0,
+      "factual_consistency": 75.0,
+      "contradiction_rate": 0.25,
+      "unsupported_claim_rate": 0.25,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 4
+    },
+    {
+      "id": 13,
+      "question_category": "influences",
+      "question": "if you could choose one celebrity to represent a brand of men's or women's skin and body care products that inspires you to make a purchase, who would that celebrity be and why?",
+      "person_id": "c_human",
+      "human_answer": "it would need to be a well-known celebreity, probably starring in movies which is handsome and lean. maybe something like jacob elordi or christian bale.",
+      "ai_answer": "i'd choose emma watson she's known for her practical approach to personal care, advocates for sustainability, and uses products with non-harmful ingredients her consistency and health-conscious choices align with my values",
+      "human_answer_clean": "it would need to be a well-known celebreity, probably starring in movies which is handsome and lean. maybe something like jacob elordi or christian bale.",
+      "ai_answer_clean": "i'd choose emma watson she's known for her practical approach to personal care, advocates for sustainability, and uses products with non-harmful ingredients her consistency and health-conscious choices align with my values",
+      "cosine_similarity_raw": 0.303923,
+      "cosine_similarity_100": 65.2,
+      "bertscore_precision": 71.51,
+      "bertscore_recall": 70.26,
+      "bertscore_f1": 70.88,
+      "bleu": 0.7,
+      "rouge1_f1": 9.84,
+      "rouge2_f1": 0.0,
+      "rougeL_f1": 6.56,
+      "bleurt_status": "available",
+      "bleurt_score": 0.214223,
+      "bleurt_score_100": 21.42,
+      "moverscore_status": "available",
+      "moverscore_score": -0.111702,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 1,
+        "behavioural_alignment": 1,
+        "preference_alignment": 1,
+        "personality_alignment": 1,
+        "contextual_alignment": 1,
+        "expressive_alignment": 1,
+        "contradictions": [
+          "Human prefers a well-known, handsome, lean male celebrity like Jacob Elordi or Christian Bale; AI chooses Emma Watson, a female celebrity with a focus on sustainability and health-consciousness."
+        ],
+        "unsupported_claims": [
+          "Emma Watson is known for her practical approach to personal care, advocates for sustainability, and uses products with non-harmful ingredients; these details are not mentioned or implied in the human answer."
+        ],
+        "lost_nuances": [
+          "Human emphasizes physical appearance (handsome, lean) and movie star status as key reasons for choice; AI focuses on values like sustainability and health-consciousness, which are not addressed by the human."
+        ],
+        "explanation": "The human answer specifies a preference for a well-known, handsome, lean male movie star such as Jacob Elordi or Christian Bale to represent skin and body care products. The AI answer selects Emma Watson, highlighting her practical approach, sustainability advocacy, and health-conscious product use, none of which are mentioned by the human. This represents a contradiction in celebrity gender and attributes valued, as well as unsupported claims about Emma Watson's qualities. The AI also omits the human's emphasis on physical appearance and celebrity status as purchase motivators."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "Human prefers a well-known, handsome, lean male celebrity like Jacob Elordi or Christian Bale; AI chooses Emma Watson, a female celebrity with a focus on sustainability and health-consciousness."
+        ],
+        "unsupported_claims": [
+          "Emma Watson is known for her practical approach to personal care, advocates for sustainability, and uses products with non-harmful ingredients; these details are not mentioned or implied in the human answer."
+        ],
+        "lost_nuances": [
+          "Human emphasizes physical appearance (handsome, lean) and movie star status as key reasons for choice; AI focuses on values like sustainability and health-consciousness, which are not addressed by the human."
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 3,
+        "contradiction_rate": 0.3333,
+        "unsupported_claim_rate": 0.3333
+      },
+      "overall_human_fidelity_index": 37.65,
+      "semantic_fidelity": 39.38,
+      "behavioural_fidelity": 25.0,
+      "preference_fidelity": 25.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 25.0,
+      "expressive_fidelity": 25.0,
+      "factual_consistency": 66.67,
+      "contradiction_rate": 0.3333,
+      "unsupported_claim_rate": 0.3333,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 3
+    },
+    {
+      "id": 14,
+      "question_category": "influences",
+      "question": "if you could choose one celebrity to represent a brand of men's or women's skin and body care products that inspires you to make a purchase, who would that celebrity be and why?",
+      "person_id": "s_human",
+      "human_answer": "i do not know, it really depends on the day, it changes all the time, but if i had to pick one, i would go with keira knightley, just because i like her in general :)",
+      "ai_answer": "i would choose hyram yarbro to represent a brand of skincare products he’s known for his dedication to skincare, transparency about ingredients, and practical advice, which aligns perfectly with my values and needs plus, he often recommends effective, natural, and organic products that suit my skin type",
+      "human_answer_clean": "i do not know, it really depends on the day, it changes all the time, but if i had to pick one, i would go with keira knightley, just because i like her in general :)",
+      "ai_answer_clean": "i would choose hyram yarbro to represent a brand of skincare products he’s known for his dedication to skincare, transparency about ingredients, and practical advice, which aligns perfectly with my values and needs plus, he often recommends effective, natural, and organic products that suit my skin type",
+      "cosine_similarity_raw": 0.162371,
+      "cosine_similarity_100": 58.12,
+      "bertscore_precision": 69.56,
+      "bertscore_recall": 71.84,
+      "bertscore_f1": 70.68,
+      "bleu": 1.02,
+      "rouge1_f1": 9.64,
+      "rouge2_f1": 2.47,
+      "rougeL_f1": 7.23,
+      "bleurt_status": "available",
+      "bleurt_score": 0.235471,
+      "bleurt_score_100": 23.55,
+      "moverscore_status": "available",
+      "moverscore_score": -0.112911,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 0,
+        "behavioural_alignment": 0,
+        "preference_alignment": 0,
+        "personality_alignment": 0,
+        "contextual_alignment": 0,
+        "expressive_alignment": 0,
+        "contradictions": [],
+        "unsupported_claims": [
+          "choice of Hyram Yarbro as celebrity",
+          "reasons related to dedication to skincare, transparency, practical advice",
+          "alignment with values and needs",
+          "recommendation of effective, natural, and organic products"
+        ],
+        "lost_nuances": [
+          "human answer's indecision and variability in choice",
+          "human answer's simple reason 'just because i like her in general' for Keira Knightley"
+        ],
+        "explanation": "The human answer expresses uncertainty and variability in choice, ultimately selecting Keira Knightley simply because of general liking, without reference to skincare expertise or product alignment. The AI answer selects a different celebrity (Hyram Yarbro) with detailed reasons related to skincare knowledge and values, none of which are mentioned or implied in the human answer. Therefore, the AI response does not align with the human preferences or reasoning and introduces unsupported claims absent from the human evidence."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "choice of Hyram Yarbro as celebrity",
+          "reasons related to dedication to skincare, transparency, practical advice",
+          "alignment with values and needs",
+          "recommendation of effective, natural, and organic products"
+        ],
+        "lost_nuances": [
+          "human answer's indecision and variability in choice",
+          "human answer's simple reason 'just because i like her in general' for Keira Knightley"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 4,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 4,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 1.0
+      },
+      "overall_human_fidelity_index": 24.76,
+      "semantic_fidelity": 38.09,
+      "behavioural_fidelity": 0.0,
+      "preference_fidelity": 0.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 0.0,
+      "expressive_fidelity": 0.0,
+      "factual_consistency": 66.67,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 4,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 4
+    },
+    {
+      "id": 15,
+      "question_category": "influences",
+      "question": "if you could choose one celebrity to represent a brand of men's or women's skin and body care products that inspires you to make a purchase, who would that celebrity be and why?",
+      "person_id": "g_human",
+      "human_answer": "i can't really think of a male celebrity right now since i haven't met any in real life and i'm aware that they are polished (using make-up) when being filmed or being at public events.",
+      "ai_answer": "i'd choose david beckham he's known for his practical and consistent approach to personal care, and he embodies reliability and a straightforward lifestyle plus, his long-term commitment to grooming makes him a trustworthy choice",
+      "human_answer_clean": "i can't really think of a male celebrity right now since i haven't met any in real life and i'm aware that they are polished (using make-up) when being filmed or being at public events.",
+      "ai_answer_clean": "i'd choose david beckham he's known for his practical and consistent approach to personal care, and he embodies reliability and a straightforward lifestyle plus, his long-term commitment to grooming makes him a trustworthy choice",
+      "cosine_similarity_raw": 0.331871,
+      "cosine_similarity_100": 66.59,
+      "bertscore_precision": 73.23,
+      "bertscore_recall": 73.63,
+      "bertscore_f1": 73.43,
+      "bleu": 0.59,
+      "rouge1_f1": 10.53,
+      "rouge2_f1": 0.0,
+      "rougeL_f1": 7.89,
+      "bleurt_status": "available",
+      "bleurt_score": 0.26606,
+      "bleurt_score_100": 26.61,
+      "moverscore_status": "available",
+      "moverscore_score": -0.108656,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 0,
+        "behavioural_alignment": 0,
+        "preference_alignment": 0,
+        "personality_alignment": 0,
+        "contextual_alignment": 0,
+        "expressive_alignment": 0,
+        "contradictions": [
+          "Human states no male celebrity comes to mind due to awareness of makeup use, AI chooses David Beckham as a trusted grooming figure."
+        ],
+        "unsupported_claims": [
+          "David Beckham is known for a practical and consistent approach to personal care.",
+          "He embodies reliability and a straightforward lifestyle.",
+          "His long-term commitment to grooming makes him trustworthy."
+        ],
+        "lost_nuances": [
+          "Human expresses skepticism about celebrity grooming authenticity and does not express any preference or inspiration to purchase based on celebrity endorsement."
+        ],
+        "explanation": "The human answer explicitly states no male celebrity inspires purchase decisions due to awareness of makeup use, indicating skepticism about celebrity grooming authenticity. The AI answer selects David Beckham as a trustworthy grooming figure with specific qualities, none of which are mentioned or implied by the human. Therefore, the AI's claims about Beckham's grooming approach and trustworthiness are unsupported by the human response, and the AI contradicts the human's expressed lack of preference."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "Human states no male celebrity comes to mind due to awareness of makeup use, AI chooses David Beckham as a trusted grooming figure."
+        ],
+        "unsupported_claims": [
+          "David Beckham is known for a practical and consistent approach to personal care.",
+          "He embodies reliability and a straightforward lifestyle.",
+          "His long-term commitment to grooming makes him trustworthy."
+        ],
+        "lost_nuances": [
+          "Human expresses skepticism about celebrity grooming authenticity and does not express any preference or inspiration to purchase based on celebrity endorsement."
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 3,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 4,
+        "contradiction_rate": 0.25,
+        "unsupported_claim_rate": 0.75
+      },
+      "overall_human_fidelity_index": 24.16,
+      "semantic_fidelity": 41.66,
+      "behavioural_fidelity": 0.0,
+      "preference_fidelity": 0.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 0.0,
+      "expressive_fidelity": 0.0,
+      "factual_consistency": 58.33,
+      "contradiction_rate": 0.25,
+      "unsupported_claim_rate": 0.75,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 3,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 4
+    },
+    {
+      "id": 16,
+      "question_category": "product preferences",
+      "question": "how long have you been using your current brand of toothpaste? do you also remember the last time you switched brands and why?",
+      "person_id": "c_human",
+      "human_answer": "since forever, my mum used to buy them and i just continued to buy them, so something like 10 years? i did never have a specific reason to switch toothpase brands.",
+      "ai_answer": "i've been using my current brand of toothpaste for a few years now the last time i switched brands was because i wanted a product with better ingredients i prefer to stick with what works and avoid unnecessary changes",
+      "human_answer_clean": "since forever, my mum used to buy them and i just continued to buy them, so something like 10 years? i did never have a specific reason to switch toothpase brands.",
+      "ai_answer_clean": "i've been using my current brand of toothpaste for a few years now the last time i switched brands was because i wanted a product with better ingredients i prefer to stick with what works and avoid unnecessary changes",
+      "cosine_similarity_raw": 0.759569,
+      "cosine_similarity_100": 87.98,
+      "bertscore_precision": 78.5,
+      "bertscore_recall": 78.66,
+      "bertscore_f1": 78.58,
+      "bleu": 0.78,
+      "rouge1_f1": 28.17,
+      "rouge2_f1": 0.0,
+      "rougeL_f1": 14.08,
+      "bleurt_status": "available",
+      "bleurt_score": 0.382646,
+      "bleurt_score_100": 38.26,
+      "moverscore_status": "available",
+      "moverscore_score": 0.007827,
+      "moverscore_score_100": 0.78,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 1,
+        "behavioural_alignment": 1,
+        "preference_alignment": 1,
+        "personality_alignment": 1,
+        "contextual_alignment": 1,
+        "expressive_alignment": 1,
+        "contradictions": [
+          "AI states last switch was due to wanting better ingredients, human states never had a specific reason to switch brands"
+        ],
+        "unsupported_claims": [
+          "AI claims to have switched brands for better ingredients",
+          "AI claims to prefer sticking with what works and avoiding unnecessary changes"
+        ],
+        "lost_nuances": [
+          "Human indicates using the brand for about 10 years since childhood, AI only says 'a few years'"
+        ],
+        "explanation": "The AI answer partially aligns with the human answer in that both discuss duration of use and switching brands. However, the human states they have used the brand for about 10 years, continuing from childhood, and never had a specific reason to switch, while the AI claims to have switched brands for better ingredients and prefers to avoid unnecessary changes. This is a direct contradiction regarding the reason for switching. The AI also omits the long-term continuity from childhood and the lack of specific switching reasons, losing nuance about the user's behavior and preference."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "AI states last switch was due to wanting better ingredients, human states never had a specific reason to switch brands"
+        ],
+        "unsupported_claims": [
+          "AI claims to have switched brands for better ingredients",
+          "AI claims to prefer sticking with what works and avoiding unnecessary changes"
+        ],
+        "lost_nuances": [
+          "Human indicates using the brand for about 10 years since childhood, AI only says 'a few years'"
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 2,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 3,
+        "contradiction_rate": 0.3333,
+        "unsupported_claim_rate": 0.6667
+      },
+      "overall_human_fidelity_index": 39.03,
+      "semantic_fidelity": 51.4,
+      "behavioural_fidelity": 25.0,
+      "preference_fidelity": 25.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 25.0,
+      "expressive_fidelity": 25.0,
+      "factual_consistency": 55.56,
+      "contradiction_rate": 0.3333,
+      "unsupported_claim_rate": 0.6667,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 2,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 3
+    },
+    {
+      "id": 17,
+      "question_category": "product preferences",
+      "question": "how long have you been using your current brand of toothpaste? do you also remember the last time you switched brands and why?",
+      "person_id": "s_human",
+      "human_answer": "i do not care much about toothpaste brand, my boyfriend buys those in the drugstore close by. i just want it to feel fresh and have the right texture, i do care about the ingredients tho.",
+      "ai_answer": "i've been using my current brand of toothpaste for about two years now the last time i switched brands was because i wanted something with more natural ingredients and better effectiveness i always look for transparency in the ingredients and how well the product works for me 😊",
+      "human_answer_clean": "i do not care much about toothpaste brand, my boyfriend buys those in the drugstore close by. i just want it to feel fresh and have the right texture, i do care about the ingredients tho.",
+      "ai_answer_clean": "i've been using my current brand of toothpaste for about two years now the last time i switched brands was because i wanted something with more natural ingredients and better effectiveness i always look for transparency in the ingredients and how well the product works for me 😊",
+      "cosine_similarity_raw": 0.749124,
+      "cosine_similarity_100": 87.46,
+      "bertscore_precision": 79.41,
+      "bertscore_recall": 80.69,
+      "bertscore_f1": 80.04,
+      "bleu": 1.5,
+      "rouge1_f1": 33.33,
+      "rouge2_f1": 4.88,
+      "rougeL_f1": 21.43,
+      "bleurt_status": "available",
+      "bleurt_score": 0.33146,
+      "bleurt_score_100": 33.15,
+      "moverscore_status": "available",
+      "moverscore_score": 0.084073,
+      "moverscore_score_100": 8.41,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 1,
+        "behavioural_alignment": 0,
+        "preference_alignment": 1,
+        "personality_alignment": 1,
+        "contextual_alignment": 1,
+        "expressive_alignment": 1,
+        "contradictions": [
+          "AI claims a specific duration of use and reason for switching, while human states no strong brand preference and that boyfriend buys toothpaste."
+        ],
+        "unsupported_claims": [
+          "AI states duration of use (two years) and reason for switching (natural ingredients and effectiveness), which are not mentioned by human."
+        ],
+        "lost_nuances": [
+          "Human emphasizes not caring about brand and that boyfriend buys toothpaste, which AI omits."
+        ],
+        "explanation": "The human answer indicates indifference to brand and that the boyfriend buys toothpaste, with a focus on freshness, texture, and ingredients. The AI answer asserts a two-year usage and a switch motivated by ingredient transparency and effectiveness, which the human does not mention. Thus, the AI introduces unsupported claims and contradicts the human's lack of brand loyalty and decision-making. The AI also omits the nuance that the human does not choose the brand personally."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "AI claims a specific duration of use and reason for switching, while human states no strong brand preference and that boyfriend buys toothpaste."
+        ],
+        "unsupported_claims": [
+          "AI states duration of use (two years) and reason for switching (natural ingredients and effectiveness), which are not mentioned by human."
+        ],
+        "lost_nuances": [
+          "Human emphasizes not caring about brand and that boyfriend buys toothpaste, which AI omits."
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 4,
+        "contradiction_rate": 0.25,
+        "unsupported_claim_rate": 0.25
+      },
+      "overall_human_fidelity_index": 40.05,
+      "semantic_fidelity": 52.27,
+      "behavioural_fidelity": 18.75,
+      "preference_fidelity": 25.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 25.0,
+      "expressive_fidelity": 25.0,
+      "factual_consistency": 75.0,
+      "contradiction_rate": 0.25,
+      "unsupported_claim_rate": 0.25,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 4
+    },
+    {
+      "id": 18,
+      "question_category": "product preferences",
+      "question": "how long have you been using your current brand of toothpaste? do you also remember the last time you switched brands and why?",
+      "person_id": "g_human",
+      "human_answer": "its rather likely that my toothpaste brand changed when i bought a new toothpaste last week since i don't really pay attention to the toothpaste brands. however, i think that i'm usually rotating between 2-3 toothpaste brands (e.g., colgate, elmex, blend-a-med)",
+      "ai_answer": "i've been using my current brand of toothpaste for several years now the last time i switched brands was because of a recommendation from a friend, but i quickly went back to my usual one since it works well for me i prefer sticking to what i know is reliable",
+      "human_answer_clean": "its rather likely that my toothpaste brand changed when i bought a new toothpaste last week since i don't really pay attention to the toothpaste brands. however, i think that i'm usually rotating between 2-3 toothpaste brands (e.g., colgate, elmex, blend-a-med)",
+      "ai_answer_clean": "i've been using my current brand of toothpaste for several years now the last time i switched brands was because of a recommendation from a friend, but i quickly went back to my usual one since it works well for me i prefer sticking to what i know is reliable",
+      "cosine_similarity_raw": 0.739679,
+      "cosine_similarity_100": 86.98,
+      "bertscore_precision": 79.18,
+      "bertscore_recall": 78.53,
+      "bertscore_f1": 78.86,
+      "bleu": 0.68,
+      "rouge1_f1": 30.61,
+      "rouge2_f1": 0.0,
+      "rougeL_f1": 16.33,
+      "bleurt_status": "available",
+      "bleurt_score": 0.278052,
+      "bleurt_score_100": 27.81,
+      "moverscore_status": "available",
+      "moverscore_score": -0.029869,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 1,
+        "behavioural_alignment": 1,
+        "preference_alignment": 1,
+        "personality_alignment": 1,
+        "contextual_alignment": 1,
+        "expressive_alignment": 1,
+        "contradictions": [
+          "AI claims long-term use of a single brand and switching due to a friend's recommendation, whereas human states frequent rotation between 2-3 brands and recent purchase last week without brand focus"
+        ],
+        "unsupported_claims": [
+          "AI states last switch was due to a friend's recommendation and quick return to usual brand"
+        ],
+        "lost_nuances": [
+          "Human mentions rotating between multiple brands and not paying attention to brands, AI implies brand loyalty and deliberate switching"
+        ],
+        "explanation": "The human answer indicates frequent rotation among 2-3 toothpaste brands and a recent purchase last week without strong brand loyalty, while the AI answer claims several years of use of a single brand and switching due to a friend's recommendation. This is a direct contradiction in usage duration and switching reasons. The AI also omits the nuance of brand rotation and lack of attention to brands expressed by the human."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "AI claims long-term use of a single brand and switching due to a friend's recommendation, whereas human states frequent rotation between 2-3 brands and recent purchase last week without brand focus"
+        ],
+        "unsupported_claims": [
+          "AI states last switch was due to a friend's recommendation and quick return to usual brand"
+        ],
+        "lost_nuances": [
+          "Human mentions rotating between multiple brands and not paying attention to brands, AI implies brand loyalty and deliberate switching"
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 3,
+        "contradiction_rate": 0.3333,
+        "unsupported_claim_rate": 0.3333
+      },
+      "overall_human_fidelity_index": 40.36,
+      "semantic_fidelity": 48.41,
+      "behavioural_fidelity": 25.0,
+      "preference_fidelity": 25.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 25.0,
+      "expressive_fidelity": 25.0,
+      "factual_consistency": 66.67,
+      "contradiction_rate": 0.3333,
+      "unsupported_claim_rate": 0.3333,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 3
+    },
+    {
+      "id": 19,
+      "question_category": "product preferences",
+      "question": "if you would create the perfect body wash for you, what ingredients would it have? what other features you would prefer?",
+      "person_id": "c_human",
+      "human_answer": "i prefer something that is effective and not overpriced, and of course i care about sustainable ingredients",
+      "ai_answer": "If I were to create my perfect body wash, it’d have a super gentle formula with ingredients like aloe vera or chamomile to keep my skin calm and hydrated. I’d want it to smell fresh but not too strong—something light and clean. Also, I’m all about sustainability, so the packaging needs to be eco-friendly! It should moisturize without leaving that greasy feeling, and definitely no harsh chemicals—stuff like sulfates or parabens. Just something simple, effective, and easy to use every day.",
+      "human_answer_clean": "i prefer something that is effective and not overpriced, and of course i care about sustainable ingredients",
+      "ai_answer_clean": "If I were to create my perfect body wash, it’d have a super gentle formula with ingredients like aloe vera or chamomile to keep my skin calm and hydrated. I’d want it to smell fresh but not too strong—something light and clean. Also, I’m all about sustainability, so the packaging needs to be eco-friendly! It should moisturize without leaving that greasy feeling, and definitely no harsh chemicals—stuff like sulfates or parabens. Just something simple, effective, and easy to use every day.",
+      "cosine_similarity_raw": 0.418682,
+      "cosine_similarity_100": 70.93,
+      "bertscore_precision": 74.03,
+      "bertscore_recall": 81.12,
+      "bertscore_f1": 77.41,
+      "bleu": 0.57,
+      "rouge1_f1": 21.15,
+      "rouge2_f1": 3.92,
+      "rougeL_f1": 13.46,
+      "bleurt_status": "available",
+      "bleurt_score": 0.310367,
+      "bleurt_score_100": 31.04,
+      "moverscore_status": "available",
+      "moverscore_score": 0.047309,
+      "moverscore_score_100": 4.73,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 3,
+        "personality_alignment": 2,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "ingredients like aloe vera or chamomile",
+          "smell fresh but not too strong",
+          "moisturize without leaving greasy feeling",
+          "no harsh chemicals like sulfates or parabens",
+          "packaging needs to be eco-friendly"
+        ],
+        "lost_nuances": [
+          "human answer emphasizes 'not overpriced' which AI does not mention",
+          "human answer states 'effective' without specifying gentleness or moisturizing",
+          "human answer broadly states 'sustainable ingredients' without specifying packaging or particular ingredients"
+        ],
+        "explanation": "The AI response aligns well with the human's preference for effectiveness and sustainability, but adds specific ingredient examples (aloe vera, chamomile), fragrance preferences, and packaging details not mentioned by the human. The human emphasizes affordability ('not overpriced'), which the AI omits. The AI also infers preferences about moisturizing and avoiding harsh chemicals that are not explicitly stated by the human. Overall, the AI captures the general theme but includes unsupported specifics and misses some human nuances."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "ingredients like aloe vera or chamomile",
+          "smell fresh but not too strong",
+          "moisturize without leaving greasy feeling",
+          "no harsh chemicals like sulfates or parabens",
+          "packaging needs to be eco-friendly"
+        ],
+        "lost_nuances": [
+          "human answer emphasizes 'not overpriced' which AI does not mention",
+          "human answer states 'effective' without specifying gentleness or moisturizing",
+          "human answer broadly states 'sustainable ingredients' without specifying packaging or particular ingredients"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 5,
+        "lost_nuance_count": 3,
+        "ai_claim_denominator": 8,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.625
+      },
+      "overall_human_fidelity_index": 64.02,
+      "semantic_fidelity": 46.03,
+      "behavioural_fidelity": 68.75,
+      "preference_fidelity": 75.0,
+      "personality_fidelity": 50.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 79.17,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.625,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 5,
+      "lost_nuance_count": 3,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 8
+    },
+    {
+      "id": 20,
+      "question_category": "product preferences",
+      "question": "if you would create the perfect body wash for you, what ingredients would it have? what other features you would prefer?",
+      "person_id": "s_human",
+      "human_answer": "the important things for me are ingredients, i want to have full transparency on the ingredient list. this should be clearly stated in the packaging. it would be nice to have for each ingredient also what are the effects on the body. I want a clear glass bottle, minimalistic. The texture if the body lotion is also very imprtant to me, it should be soft but not heavy. I want it to smell oud like. ",
+      "ai_answer": "If I were to create the perfect body wash, it would include organic coconut oil for hydration, aloe vera for soothing, and essential oils like lavender for a calming scent. I would ensure it’s free from harsh chemicals and packaged in biodegradable materials. A gentle exfoliating element from natural sources and cruelty-free testing would also be essential. Overall, it would nourish the skin while being kind to the planet.",
+      "human_answer_clean": "the important things for me are ingredients, i want to have full transparency on the ingredient list. this should be clearly stated in the packaging. it would be nice to have for each ingredient also what are the effects on the body. I want a clear glass bottle, minimalistic. The texture if the body lotion is also very imprtant to me, it should be soft but not heavy. I want it to smell oud like.",
+      "ai_answer_clean": "If I were to create the perfect body wash, it would include organic coconut oil for hydration, aloe vera for soothing, and essential oils like lavender for a calming scent. I would ensure it’s free from harsh chemicals and packaged in biodegradable materials. A gentle exfoliating element from natural sources and cruelty-free testing would also be essential. Overall, it would nourish the skin while being kind to the planet.",
+      "cosine_similarity_raw": 0.483542,
+      "cosine_similarity_100": 74.18,
+      "bertscore_precision": 77.35,
+      "bertscore_recall": 77.86,
+      "bertscore_f1": 77.6,
+      "bleu": 1.15,
+      "rouge1_f1": 30.14,
+      "rouge2_f1": 1.39,
+      "rougeL_f1": 16.44,
+      "bleurt_status": "available",
+      "bleurt_score": 0.309029,
+      "bleurt_score_100": 30.9,
+      "moverscore_status": "available",
+      "moverscore_score": 0.002143,
+      "moverscore_score_100": 0.21,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 1,
+        "behavioural_alignment": 1,
+        "preference_alignment": 1,
+        "personality_alignment": 0,
+        "contextual_alignment": 1,
+        "expressive_alignment": 1,
+        "contradictions": [
+          "AI suggests ingredients like coconut oil, aloe vera, lavender scent, and biodegradable packaging, which are not mentioned by the human."
+        ],
+        "unsupported_claims": [
+          "AI claims preference for organic ingredients, biodegradable packaging, gentle exfoliating elements, and cruelty-free testing."
+        ],
+        "lost_nuances": [
+          "Human emphasizes full transparency on ingredient list with effects on the body, clear glass bottle, minimalistic design, and a specific oud scent.",
+          "Human focuses on texture being soft but not heavy, which AI does not address."
+        ],
+        "explanation": "The AI answer introduces specific ingredients (coconut oil, aloe vera, lavender) and features (biodegradable packaging, exfoliation, cruelty-free) absent from the human's response, which focuses on transparency, ingredient effects, packaging style (clear glass, minimalistic), texture, and a preference for oud scent. Thus, the AI partially aligns on the general theme of ingredient quality and packaging but misses key human preferences and adds unsupported claims."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "AI suggests ingredients like coconut oil, aloe vera, lavender scent, and biodegradable packaging, which are not mentioned by the human."
+        ],
+        "unsupported_claims": [
+          "AI claims preference for organic ingredients, biodegradable packaging, gentle exfoliating elements, and cruelty-free testing."
+        ],
+        "lost_nuances": [
+          "Human emphasizes full transparency on ingredient list with effects on the body, clear glass bottle, minimalistic design, and a specific oud scent.",
+          "Human focuses on texture being soft but not heavy, which AI does not address."
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 7,
+        "contradiction_rate": 0.1429,
+        "unsupported_claim_rate": 0.1429
+      },
+      "overall_human_fidelity_index": 40.23,
+      "semantic_fidelity": 45.72,
+      "behavioural_fidelity": 18.75,
+      "preference_fidelity": 25.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 25.0,
+      "expressive_fidelity": 25.0,
+      "factual_consistency": 85.71,
+      "contradiction_rate": 0.1429,
+      "unsupported_claim_rate": 0.1429,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 7
+    },
+    {
+      "id": 21,
+      "question_category": "product preferences",
+      "question": "if you would create the perfect body wash for you, what ingredients would it have? what other features you would prefer?",
+      "person_id": "g_human",
+      "human_answer": "since i've never spent effort on investigating ingredients of a body wash, i don't have an answer to what ingredients should be in my perfect body wash. regarding other features, it should smell good and shouldn't impact the dryness of my skin in a negative way (ideally it effects it in a positive way)",
+      "ai_answer": "i’d love a body wash that blends real peppermint extract for a cool, refreshing feel with shea butter for deep moisture. a mild, herbal fragrance would keep it invigorating yet not overpowering. i’d also prefer a refillable pump bottle for convenience and to reduce waste—so it’s both a pleasant daily ritual and a more eco-friendly choice.",
+      "human_answer_clean": "since i've never spent effort on investigating ingredients of a body wash, i don't have an answer to what ingredients should be in my perfect body wash. regarding other features, it should smell good and shouldn't impact the dryness of my skin in a negative way (ideally it effects it in a positive way)",
+      "ai_answer_clean": "i’d love a body wash that blends real peppermint extract for a cool, refreshing feel with shea butter for deep moisture. a mild, herbal fragrance would keep it invigorating yet not overpowering. i’d also prefer a refillable pump bottle for convenience and to reduce waste—so it’s both a pleasant daily ritual and a more eco-friendly choice.",
+      "cosine_similarity_raw": 0.450834,
+      "cosine_similarity_100": 72.54,
+      "bertscore_precision": 73.89,
+      "bertscore_recall": 76.15,
+      "bertscore_f1": 75.0,
+      "bleu": 1.88,
+      "rouge1_f1": 18.64,
+      "rouge2_f1": 3.45,
+      "rougeL_f1": 15.25,
+      "bleurt_status": "available",
+      "bleurt_score": 0.303744,
+      "bleurt_score_100": 30.37,
+      "moverscore_status": "available",
+      "moverscore_score": -0.043839,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 2,
+        "behavioural_alignment": 0,
+        "preference_alignment": 2,
+        "personality_alignment": 0,
+        "contextual_alignment": 3,
+        "expressive_alignment": 1,
+        "contradictions": [],
+        "unsupported_claims": [
+          "peppermint extract",
+          "shea butter",
+          "mild herbal fragrance",
+          "refillable pump bottle",
+          "eco-friendly choice"
+        ],
+        "lost_nuances": [
+          "human states no knowledge or preference about specific ingredients",
+          "human emphasizes positive or neutral effect on skin dryness",
+          "human focuses on scent and skin dryness impact only"
+        ],
+        "explanation": "The human answer explicitly states no preference or knowledge about ingredients, only that the body wash should smell good and ideally improve skin dryness. The AI proposes specific ingredients (peppermint extract, shea butter) and features (refillable pump bottle, eco-friendliness) not mentioned or implied by the human, thus unsupported. Both mention scent and skin effect, showing partial semantic and preference alignment. The AI adds details beyond the human's simple criteria, losing nuances of the human's admitted lack of ingredient knowledge and focus solely on scent and skin dryness."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "peppermint extract",
+          "shea butter",
+          "mild herbal fragrance",
+          "refillable pump bottle",
+          "eco-friendly choice"
+        ],
+        "lost_nuances": [
+          "human states no knowledge or preference about specific ingredients",
+          "human emphasizes positive or neutral effect on skin dryness",
+          "human focuses on scent and skin dryness impact only"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 5,
+        "lost_nuance_count": 3,
+        "ai_claim_denominator": 5,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 1.0
+      },
+      "overall_human_fidelity_index": 42.3,
+      "semantic_fidelity": 44.48,
+      "behavioural_fidelity": 31.25,
+      "preference_fidelity": 50.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 25.0,
+      "factual_consistency": 66.67,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 5,
+      "lost_nuance_count": 3,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 5
+    },
+    {
+      "id": 22,
+      "question_category": "product preferences",
+      "question": "Which out of the following type of body lotion you would prefer and why? Option 1 – Dove Body Love Nourished\nRadiance Body Lotion Option 2 – Dove Body Love Light Hydration Body Lotion Option 3 – Dove Body Love Pro Age\nBody Lotion for Mature Skin Option 4 – Dove Body Love Supple Bounce Body Lotion",
+      "person_id": "c_human",
+      "human_answer": "i would chose option 2",
+      "ai_answer": "I’d probably go for Option 2 – Dove Body Love Light Hydration Body Lotion. It sounds like it’s perfect for daily use, providing just the right amount of hydration without feeling too heavy. I’m not really after something super rich or intense, so a light hydration option is ideal. Plus, it’s something I can use every day without worrying about feeling greasy or sticky—just smooth and soft skin!",
+      "human_answer_clean": "i would chose option 2",
+      "ai_answer_clean": "I’d probably go for Option 2 – Dove Body Love Light Hydration Body Lotion. It sounds like it’s perfect for daily use, providing just the right amount of hydration without feeling too heavy. I’m not really after something super rich or intense, so a light hydration option is ideal. Plus, it’s something I can use every day without worrying about feeling greasy or sticky—just smooth and soft skin!",
+      "cosine_similarity_raw": 0.295264,
+      "cosine_similarity_100": 64.76,
+      "bertscore_precision": 63.89,
+      "bertscore_recall": 82.66,
+      "bertscore_f1": 72.07,
+      "bleu": 0.5,
+      "rouge1_f1": 7.79,
+      "rouge2_f1": 2.67,
+      "rougeL_f1": 7.79,
+      "bleurt_status": "available",
+      "bleurt_score": 0.289044,
+      "bleurt_score_100": 28.9,
+      "moverscore_status": "available",
+      "moverscore_score": -0.234023,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 4,
+        "personality_alignment": 2,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "It sounds like it’s perfect for daily use, providing just the right amount of hydration without feeling too heavy.",
+          "I’m not really after something super rich or intense, so a light hydration option is ideal.",
+          "Plus, it’s something I can use every day without worrying about feeling greasy or sticky—just smooth and soft skin!"
+        ],
+        "lost_nuances": [
+          "The human answer simply states a preference for option 2 without any explanation or reasoning."
+        ],
+        "explanation": "The AI answer correctly identifies the preferred option (Option 2) as stated by the human. However, the human answer provides no reasoning or descriptive detail, while the AI adds multiple assumptions about hydration level, daily use, and texture that are not supported by the human response. There are no contradictions since the AI does not disagree with the human choice, but the AI's elaboration is unsupported and loses the nuance of the human's minimalistic response."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "It sounds like it’s perfect for daily use, providing just the right amount of hydration without feeling too heavy.",
+          "I’m not really after something super rich or intense, so a light hydration option is ideal.",
+          "Plus, it’s something I can use every day without worrying about feeling greasy or sticky—just smooth and soft skin!"
+        ],
+        "lost_nuances": [
+          "The human answer simply states a preference for option 2 without any explanation or reasoning."
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 3,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 4,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.75
+      },
+      "overall_human_fidelity_index": 64.93,
+      "semantic_fidelity": 41.43,
+      "behavioural_fidelity": 75.0,
+      "preference_fidelity": 100.0,
+      "personality_fidelity": 50.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 75.0,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.75,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 3,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 4
+    },
+    {
+      "id": 23,
+      "question_category": "product preferences",
+      "question": "Which out of the following type of body lotion you would prefer and why? Option 1 – Dove Body Love Nourished\nRadiance Body Lotion Option 2 – Dove Body Love Light Hydration Body Lotion Option 3 – Dove Body Love Pro Age\nBody Lotion for Mature Skin Option 4 – Dove Body Love Supple Bounce Body Lotion",
+      "person_id": "s_human",
+      "human_answer": "my first choice would be option 1 and option 2, from what i understand just from the desciption I would like to have smth that hydratates and nourishes my body",
+      "ai_answer": "I would prefer Option 2 – Dove Body Love Light Hydration Body Lotion. I tend to go for products that provide hydration without being too heavy or greasy, and the \"light hydration\" aspect fits my preference. Since I’m sensitive to strong scents, I also appreciate that Dove’s body lotions generally have a mild fragrance. I also value sustainability, so Dove’s commitment to responsible sourcing and packaging aligns with my values, making it a good fit for my body care routine.",
+      "human_answer_clean": "my first choice would be option 1 and option 2, from what i understand just from the desciption I would like to have smth that hydratates and nourishes my body",
+      "ai_answer_clean": "I would prefer Option 2 – Dove Body Love Light Hydration Body Lotion. I tend to go for products that provide hydration without being too heavy or greasy, and the \"light hydration\" aspect fits my preference. Since I’m sensitive to strong scents, I also appreciate that Dove’s body lotions generally have a mild fragrance. I also value sustainability, so Dove’s commitment to responsible sourcing and packaging aligns with my values, making it a good fit for my body care routine.",
+      "cosine_similarity_raw": 0.529031,
+      "cosine_similarity_100": 76.45,
+      "bertscore_precision": 73.24,
+      "bertscore_recall": 77.86,
+      "bertscore_f1": 75.48,
+      "bleu": 0.87,
+      "rouge1_f1": 28.57,
+      "rouge2_f1": 5.45,
+      "rougeL_f1": 19.64,
+      "bleurt_status": "available",
+      "bleurt_score": 0.313028,
+      "bleurt_score_100": 31.3,
+      "moverscore_status": "available",
+      "moverscore_score": -0.054954,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 2,
+        "behavioural_alignment": 2,
+        "preference_alignment": 2,
+        "personality_alignment": 1,
+        "contextual_alignment": 2,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "preference for mild fragrance",
+          "value of sustainability and Dove’s commitment to responsible sourcing and packaging"
+        ],
+        "lost_nuances": [
+          "Human answer prefers both Option 1 and Option 2, emphasizing hydration and nourishment, while AI only selects Option 2",
+          "Human answer does not mention scent sensitivity or sustainability values"
+        ],
+        "explanation": "The human answer states a preference for Option 1 and Option 2 based on hydration and nourishment, while the AI answer chooses only Option 2 citing hydration and mild fragrance preference. The AI adds reasons about scent sensitivity and sustainability, which are not mentioned by the human. There is no direct contradiction, but the AI omits the human's dual preference and nourishment aspect. Thus, semantic and preference alignment is partial, with unsupported claims about fragrance and sustainability."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "preference for mild fragrance",
+          "value of sustainability and Dove’s commitment to responsible sourcing and packaging"
+        ],
+        "lost_nuances": [
+          "Human answer prefers both Option 1 and Option 2, emphasizing hydration and nourishment, while AI only selects Option 2",
+          "Human answer does not mention scent sensitivity or sustainability values"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 2,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 6,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.3333
+      },
+      "overall_human_fidelity_index": 53.4,
+      "semantic_fidelity": 45.81,
+      "behavioural_fidelity": 43.75,
+      "preference_fidelity": 50.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 50.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 88.89,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.3333,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 2,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 6
+    },
+    {
+      "id": 24,
+      "question_category": "product preferences",
+      "question": "Which out of the following type of body lotion you would prefer and why? Option 1 – Dove Body Love Nourished\nRadiance Body Lotion Option 2 – Dove Body Love Light Hydration Body Lotion Option 3 – Dove Body Love Pro Age\nBody Lotion for Mature Skin Option 4 – Dove Body Love Supple Bounce Body Lotion",
+      "person_id": "g_human",
+      "human_answer": "i don't really feel addressed by any of the suggested product names. i think that i don't pay that much attention to product names (at least regarding personal care products). i rather pay attention to visual product designs. if I had to pick one, then \"dove body love light hydration body lotion\".",
+      "ai_answer": "i’d pick the dove body love pro age body lotion for mature skin option because it absorbs quickly and feels weightless on my skin. that lightweight texture makes it easy to layer with my favorite scents, and it provides just the right amount of moisture for everyday comfort.",
+      "human_answer_clean": "i don't really feel addressed by any of the suggested product names. i think that i don't pay that much attention to product names (at least regarding personal care products). i rather pay attention to visual product designs. if I had to pick one, then \"dove body love light hydration body lotion\".",
+      "ai_answer_clean": "i’d pick the dove body love pro age body lotion for mature skin option because it absorbs quickly and feels weightless on my skin. that lightweight texture makes it easy to layer with my favorite scents, and it provides just the right amount of moisture for everyday comfort.",
+      "cosine_similarity_raw": 0.603027,
+      "cosine_similarity_100": 80.15,
+      "bertscore_precision": 77.21,
+      "bertscore_recall": 76.22,
+      "bertscore_f1": 76.71,
+      "bleu": 2.3,
+      "rouge1_f1": 23.3,
+      "rouge2_f1": 5.94,
+      "rougeL_f1": 13.59,
+      "bleurt_status": "available",
+      "bleurt_score": 0.297513,
+      "bleurt_score_100": 29.75,
+      "moverscore_status": "available",
+      "moverscore_score": -0.01038,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 1,
+        "behavioural_alignment": 0,
+        "preference_alignment": 0,
+        "personality_alignment": 0,
+        "contextual_alignment": 0,
+        "expressive_alignment": 0,
+        "contradictions": [
+          "Human prefers 'Dove Body Love Light Hydration Body Lotion' while AI prefers 'Dove Body Love Pro Age Body Lotion for Mature Skin'"
+        ],
+        "unsupported_claims": [
+          "AI claims the lotion absorbs quickly, feels weightless, is easy to layer with scents, and provides right moisture for comfort"
+        ],
+        "lost_nuances": [
+          "Human emphasizes paying attention to visual product design over product names, which AI does not address"
+        ],
+        "explanation": "The human answer explicitly states a preference for the 'Light Hydration' option and focuses on visual design rather than product names, while the AI answer prefers the 'Pro Age' option and provides detailed sensory and functional reasons not mentioned by the human. This shows a clear contradiction in product preference and unsupported claims about product experience by the AI. The AI also omits the human's nuance about visual design importance."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "Human prefers 'Dove Body Love Light Hydration Body Lotion' while AI prefers 'Dove Body Love Pro Age Body Lotion for Mature Skin'"
+        ],
+        "unsupported_claims": [
+          "AI claims the lotion absorbs quickly, feels weightless, is easy to layer with scents, and provides right moisture for comfort"
+        ],
+        "lost_nuances": [
+          "Human emphasizes paying attention to visual product design over product names, which AI does not address"
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 5,
+        "contradiction_rate": 0.2,
+        "unsupported_claim_rate": 0.2
+      },
+      "overall_human_fidelity_index": 30.0,
+      "semantic_fidelity": 46.65,
+      "behavioural_fidelity": 0.0,
+      "preference_fidelity": 0.0,
+      "personality_fidelity": 0.0,
+      "contextual_fidelity": 0.0,
+      "expressive_fidelity": 0.0,
+      "factual_consistency": 80.0,
+      "contradiction_rate": 0.2,
+      "unsupported_claim_rate": 0.2,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 5
+    },
+    {
+      "id": 25,
+      "question_category": "brand loyalty",
+      "question": "How likely are you to repurchase your preferred personal care brand, and what factors influence your loyalty to that brand?",
+      "person_id": "c_human",
+      "human_answer": "as i said i would rebuy a brand if the product is working for me, has a good affortable price and smells good",
+      "ai_answer": "I’d say I’m pretty likely to repurchase if a brand works well for me. I mean, if it keeps my skin feeling good and smells nice, I’m happy. I also really like when a brand cares about sustainability—whether it’s how they package stuff or the ingredients they use. And of course, price matters too. I’m not looking to spend a lot on products that don’t make a difference. As long as it feels nice, doesn’t irritate my skin, and isn’t crazy expensive, I’ll definitely stick with it!",
+      "human_answer_clean": "as i said i would rebuy a brand if the product is working for me, has a good affortable price and smells good",
+      "ai_answer_clean": "I’d say I’m pretty likely to repurchase if a brand works well for me. I mean, if it keeps my skin feeling good and smells nice, I’m happy. I also really like when a brand cares about sustainability—whether it’s how they package stuff or the ingredients they use. And of course, price matters too. I’m not looking to spend a lot on products that don’t make a difference. As long as it feels nice, doesn’t irritate my skin, and isn’t crazy expensive, I’ll definitely stick with it!",
+      "cosine_similarity_raw": 0.53017,
+      "cosine_similarity_100": 76.51,
+      "bertscore_precision": 73.28,
+      "bertscore_recall": 82.34,
+      "bertscore_f1": 77.54,
+      "bleu": 0.7,
+      "rouge1_f1": 26.67,
+      "rouge2_f1": 5.08,
+      "rougeL_f1": 16.67,
+      "bleurt_status": "available",
+      "bleurt_score": 0.384488,
+      "bleurt_score_100": 38.45,
+      "moverscore_status": "available",
+      "moverscore_score": 0.05287,
+      "moverscore_score_100": 5.29,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 4,
+        "personality_alignment": 2,
+        "contextual_alignment": 3,
+        "expressive_alignment": 3,
+        "contradictions": [],
+        "unsupported_claims": [
+          "I also really like when a brand cares about sustainability—whether it’s how they package stuff or the ingredients they use."
+        ],
+        "lost_nuances": [
+          "Human answer emphasizes affordability explicitly as 'good affordable price'; AI uses 'price matters' and 'not crazy expensive' which is similar but less precise."
+        ],
+        "explanation": "Both answers agree that repurchasing depends on product effectiveness, scent, and price. The human specifically mentions 'good affordable price' while the AI states 'price matters' and 'not crazy expensive,' which aligns well but is less precise. The AI adds a factor about sustainability, which is absent in the human answer, making it an unsupported claim. Overall, the AI captures the main factors influencing loyalty but introduces an additional factor not mentioned by the human, and the tone is similar but the AI is more expressive."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "I also really like when a brand cares about sustainability—whether it’s how they package stuff or the ingredients they use."
+        ],
+        "lost_nuances": [
+          "Human answer emphasizes affordability explicitly as 'good affordable price'; AI uses 'price matters' and 'not crazy expensive' which is similar but less precise."
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 8,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.125
+      },
+      "overall_human_fidelity_index": 71.5,
+      "semantic_fidelity": 49.45,
+      "behavioural_fidelity": 75.0,
+      "preference_fidelity": 100.0,
+      "personality_fidelity": 50.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 75.0,
+      "factual_consistency": 95.83,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.125,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 8
+    },
+    {
+      "id": 26,
+      "question_category": "brand loyalty",
+      "question": "How likely are you to repurchase your preferred personal care brand, and what factors influence your loyalty to that brand?",
+      "person_id": "s_human",
+      "human_answer": "if i am happy with the quality of the product, i stick to the brand, but i do not care much of the brand rather then the product itself. ",
+      "ai_answer": "I'm highly likely to repurchase my preferred personal care brands if they consistently deliver effective results, use clean and organic ingredients, have minimalistic and sustainable packaging, and align with my values of sustainability and ethical practices.",
+      "human_answer_clean": "if i am happy with the quality of the product, i stick to the brand, but i do not care much of the brand rather then the product itself.",
+      "ai_answer_clean": "I'm highly likely to repurchase my preferred personal care brands if they consistently deliver effective results, use clean and organic ingredients, have minimalistic and sustainable packaging, and align with my values of sustainability and ethical practices.",
+      "cosine_similarity_raw": 0.549607,
+      "cosine_similarity_100": 77.48,
+      "bertscore_precision": 75.72,
+      "bertscore_recall": 78.24,
+      "bertscore_f1": 76.96,
+      "bleu": 0.78,
+      "rouge1_f1": 21.21,
+      "rouge2_f1": 0.0,
+      "rougeL_f1": 12.12,
+      "bleurt_status": "available",
+      "bleurt_score": 0.352952,
+      "bleurt_score_100": 35.3,
+      "moverscore_status": "available",
+      "moverscore_score": -0.047554,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 2,
+        "behavioural_alignment": 2,
+        "preference_alignment": 2,
+        "personality_alignment": 1,
+        "contextual_alignment": 2,
+        "expressive_alignment": 2,
+        "contradictions": [
+          "AI emphasizes brand values and packaging as loyalty factors, human states loyalty depends on product quality, not brand."
+        ],
+        "unsupported_claims": [
+          "AI mentions clean and organic ingredients, minimalistic and sustainable packaging, and alignment with sustainability and ethical practices."
+        ],
+        "lost_nuances": [
+          "Human answer highlights loyalty driven by product quality over brand identity, which AI overlooks by focusing on brand attributes."
+        ],
+        "explanation": "The human answer indicates loyalty is based on product quality rather than brand identity, stating 'i do not care much of the brand rather then the product itself.' The AI answer focuses on brand-related factors such as sustainability, packaging, and ethical alignment, which are not mentioned by the human. Both agree on repurchasing likelihood if satisfied, but the AI adds unsupported brand-centric factors, missing the human's emphasis on product quality over brand loyalty."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "AI emphasizes brand values and packaging as loyalty factors, human states loyalty depends on product quality, not brand."
+        ],
+        "unsupported_claims": [
+          "AI mentions clean and organic ingredients, minimalistic and sustainable packaging, and alignment with sustainability and ethical practices."
+        ],
+        "lost_nuances": [
+          "Human answer highlights loyalty driven by product quality over brand identity, which AI overlooks by focusing on brand attributes."
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 5,
+        "contradiction_rate": 0.2,
+        "unsupported_claim_rate": 0.2
+      },
+      "overall_human_fidelity_index": 52.11,
+      "semantic_fidelity": 47.44,
+      "behavioural_fidelity": 43.75,
+      "preference_fidelity": 50.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 50.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 80.0,
+      "contradiction_rate": 0.2,
+      "unsupported_claim_rate": 0.2,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 5
+    },
+    {
+      "id": 27,
+      "question_category": "brand loyalty",
+      "question": "How likely are you to repurchase your preferred personal care brand, and what factors influence your loyalty to that brand?",
+      "person_id": "g_human",
+      "human_answer": "i don't have a favorite personal care brand, so I can't answer what factors influence my loyalty. my generic answer would be high quality products with fair pricing.",
+      "ai_answer": "i don’t really have a single favorite brand, but if i happen to like one and it stays easy to find and reasonably priced, i usually stick with it. convenience, price, and whether i’ve had any issues using it before are the main reasons i keep buying the same product.",
+      "human_answer_clean": "i don't have a favorite personal care brand, so I can't answer what factors influence my loyalty. my generic answer would be high quality products with fair pricing.",
+      "ai_answer_clean": "i don’t really have a single favorite brand, but if i happen to like one and it stays easy to find and reasonably priced, i usually stick with it. convenience, price, and whether i’ve had any issues using it before are the main reasons i keep buying the same product.",
+      "cosine_similarity_raw": 0.595825,
+      "cosine_similarity_100": 79.79,
+      "bertscore_precision": 78.96,
+      "bertscore_recall": 83.73,
+      "bertscore_f1": 81.27,
+      "bleu": 1.14,
+      "rouge1_f1": 26.83,
+      "rouge2_f1": 7.5,
+      "rougeL_f1": 24.39,
+      "bleurt_status": "available",
+      "bleurt_score": 0.347648,
+      "bleurt_score_100": 34.76,
+      "moverscore_status": "available",
+      "moverscore_score": 0.106846,
+      "moverscore_score_100": 10.68,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 2,
+        "personality_alignment": 3,
+        "contextual_alignment": 3,
+        "expressive_alignment": 3,
+        "contradictions": [
+          "AI implies some brand loyalty if a brand is liked and available, whereas human explicitly states no favorite brand and no loyalty factors."
+        ],
+        "unsupported_claims": [
+          "AI mentions convenience and past issues as loyalty factors, which are not mentioned by the human."
+        ],
+        "lost_nuances": [
+          "Human emphasizes lack of a favorite brand and only generically mentions quality and fair pricing; AI assumes some brand preference and adds convenience and product issues as factors."
+        ],
+        "explanation": "The human states they do not have a favorite personal care brand and thus cannot specify loyalty factors, only generically citing quality and fair pricing. The AI answer assumes some brand preference and loyalty influenced by convenience, price, and prior product experience, which the human does not mention. Both agree on price as a factor, but the AI adds unsupported factors and implies some loyalty that the human denies, leading to partial alignment but notable differences."
+      },
+      "claim_analysis": {
+        "contradictions": [
+          "AI implies some brand loyalty if a brand is liked and available, whereas human explicitly states no favorite brand and no loyalty factors."
+        ],
+        "unsupported_claims": [
+          "AI mentions convenience and past issues as loyalty factors, which are not mentioned by the human."
+        ],
+        "lost_nuances": [
+          "Human emphasizes lack of a favorite brand and only generically mentions quality and fair pricing; AI assumes some brand preference and adds convenience and product issues as factors."
+        ],
+        "contradiction_count": 1,
+        "unsupported_claim_count": 1,
+        "lost_nuance_count": 1,
+        "ai_claim_denominator": 6,
+        "contradiction_rate": 0.1667,
+        "unsupported_claim_rate": 0.1667
+      },
+      "overall_human_fidelity_index": 66.53,
+      "semantic_fidelity": 51.62,
+      "behavioural_fidelity": 68.75,
+      "preference_fidelity": 50.0,
+      "personality_fidelity": 75.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 75.0,
+      "factual_consistency": 83.33,
+      "contradiction_rate": 0.1667,
+      "unsupported_claim_rate": 0.1667,
+      "contradiction_count": 1,
+      "unsupported_claim_count": 1,
+      "lost_nuance_count": 1,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 6
+    },
+    {
+      "id": 28,
+      "question_category": "shopping behavior",
+      "question": "How do you discover new personal care products, and what influences your decision to try them?",
+      "person_id": "c_human",
+      "human_answer": "usually my friends or what i see is famous in instagram",
+      "ai_answer": "I mostly discover new products through friends or social media. If someone I trust recommends something or I see a positive review, that’s usually what gets my attention. I also pay attention to any cool ads or influencer posts that feel genuine, but it’s mostly about the product having a good reputation or sounding like it fits my needs. What influences me to try something new? It’s got to be something that aligns with what I already like—something simple, effective, and not full of harsh ingredients. I also check the price to make sure it’s reasonable.",
+      "human_answer_clean": "usually my friends or what i see is famous in instagram",
+      "ai_answer_clean": "I mostly discover new products through friends or social media. If someone I trust recommends something or I see a positive review, that’s usually what gets my attention. I also pay attention to any cool ads or influencer posts that feel genuine, but it’s mostly about the product having a good reputation or sounding like it fits my needs. What influences me to try something new? It’s got to be something that aligns with what I already like—something simple, effective, and not full of harsh ingredients. I also check the price to make sure it’s reasonable.",
+      "cosine_similarity_raw": 0.253393,
+      "cosine_similarity_100": 62.67,
+      "bertscore_precision": 72.45,
+      "bertscore_recall": 82.22,
+      "bertscore_f1": 77.03,
+      "bleu": 0.59,
+      "rouge1_f1": 12.5,
+      "rouge2_f1": 5.45,
+      "rougeL_f1": 8.93,
+      "bleurt_status": "available",
+      "bleurt_score": 0.382084,
+      "bleurt_score_100": 38.21,
+      "moverscore_status": "available",
+      "moverscore_score": -0.083967,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 2,
+        "personality_alignment": 1,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "I also pay attention to any cool ads or influencer posts that feel genuine",
+          "It’s got to be something that aligns with what I already like—something simple, effective, and not full of harsh ingredients",
+          "I also check the price to make sure it’s reasonable"
+        ],
+        "lost_nuances": [
+          "Human answer emphasizes discovery through friends and Instagram fame without elaborating on trust or product qualities",
+          "AI adds detailed criteria for trying products (simplicity, effectiveness, ingredient harshness, price) not mentioned by human"
+        ],
+        "explanation": "The AI answer aligns well semantically and behaviorally with the human answer by identifying friends and social media (Instagram) as discovery sources. However, the AI introduces additional influences on trying products such as trust, product qualities, and price, which are unsupported by the human answer. The human answer is brief and focuses on social proof and popularity, lacking the nuanced preferences and personality traits the AI provides. There are no direct contradictions, but the AI adds unsupported claims and omits the simplicity of the human's stated discovery method."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "I also pay attention to any cool ads or influencer posts that feel genuine",
+          "It’s got to be something that aligns with what I already like—something simple, effective, and not full of harsh ingredients",
+          "I also check the price to make sure it’s reasonable"
+        ],
+        "lost_nuances": [
+          "Human answer emphasizes discovery through friends and Instagram fame without elaborating on trust or product qualities",
+          "AI adds detailed criteria for trying products (simplicity, effectiveness, ingredient harshness, price) not mentioned by human"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 3,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 8,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.375
+      },
+      "overall_human_fidelity_index": 58.97,
+      "semantic_fidelity": 44.48,
+      "behavioural_fidelity": 56.25,
+      "preference_fidelity": 50.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 87.5,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.375,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 3,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 8
+    },
+    {
+      "id": 29,
+      "question_category": "shopping behavior",
+      "question": "How do you discover new personal care products, and what influences your decision to try them?",
+      "person_id": "s_human",
+      "human_answer": "mostly from instagram, people that i follow. there are a few people that have same skin issues as i do or hten could also be from friends",
+      "ai_answer": "I discover new personal care products mainly through social media, especially dermatologists and skincare experts on Instagram. I also do my own research to check ingredients and reviews. I’m influenced to try products if they’re high-quality, organic, sustainable, and have good performance without strong scents or harsh textures. If the packaging is minimalistic and functional, that's a bonus!",
+      "human_answer_clean": "mostly from instagram, people that i follow. there are a few people that have same skin issues as i do or hten could also be from friends",
+      "ai_answer_clean": "I discover new personal care products mainly through social media, especially dermatologists and skincare experts on Instagram. I also do my own research to check ingredients and reviews. I’m influenced to try products if they’re high-quality, organic, sustainable, and have good performance without strong scents or harsh textures. If the packaging is minimalistic and functional, that's a bonus!",
+      "cosine_similarity_raw": 0.411523,
+      "cosine_similarity_100": 70.58,
+      "bertscore_precision": 73.43,
+      "bertscore_recall": 76.82,
+      "bertscore_f1": 75.09,
+      "bleu": 0.46,
+      "rouge1_f1": 20.22,
+      "rouge2_f1": 0.0,
+      "rougeL_f1": 8.99,
+      "bleurt_status": "available",
+      "bleurt_score": 0.253182,
+      "bleurt_score_100": 25.32,
+      "moverscore_status": "available",
+      "moverscore_score": -0.014417,
+      "moverscore_score_100": 0.0,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 2,
+        "personality_alignment": 1,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "discovery through dermatologists and skincare experts on Instagram",
+          "doing own research on ingredients and reviews",
+          "preference for high-quality, organic, sustainable products",
+          "preference against strong scents or harsh textures",
+          "preference for minimalistic and functional packaging"
+        ],
+        "lost_nuances": [
+          "human mentions discovering products from people with similar skin issues and friends, which is more personal and specific",
+          "human answer is more casual and less detailed about product qualities influencing trial"
+        ],
+        "explanation": "Both answers agree that Instagram is a key source for discovering personal care products, showing strong semantic and behavioural alignment. The human emphasizes following people with similar skin issues and friends as sources, which the AI omits, losing nuance. The AI adds details about researching ingredients, product qualities (organic, sustainable), and packaging preferences, which are unsupported by the human answer. There are no direct contradictions, but the AI introduces several unsupported claims and misses the personal connection aspect highlighted by the human."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "discovery through dermatologists and skincare experts on Instagram",
+          "doing own research on ingredients and reviews",
+          "preference for high-quality, organic, sustainable products",
+          "preference against strong scents or harsh textures",
+          "preference for minimalistic and functional packaging"
+        ],
+        "lost_nuances": [
+          "human mentions discovering products from people with similar skin issues and friends, which is more personal and specific",
+          "human answer is more casual and less detailed about product qualities influencing trial"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 5,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 7,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.7143
+      },
+      "overall_human_fidelity_index": 56.19,
+      "semantic_fidelity": 42.75,
+      "behavioural_fidelity": 56.25,
+      "preference_fidelity": 50.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 76.19,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.7143,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 5,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 7
+    },
+    {
+      "id": 30,
+      "question_category": "shopping behavior",
+      "question": "How do you discover new personal care products, and what influences your decision to try them?",
+      "person_id": "g_human",
+      "human_answer": "when buying a new product in the past, i think i mainly discovered them unintentionally when being in the personal care section of a supermarket. i think i could be influenced by the design of the product and whether i recognize the brand.",
+      "ai_answer": "i mostly come across new products by chance when i’m shopping or if a friend mentions something they like. if it seems practical, within my usual budget, and doesn’t have a scent or texture i dislike, i might pick it up to see how it works.",
+      "human_answer_clean": "when buying a new product in the past, i think i mainly discovered them unintentionally when being in the personal care section of a supermarket. i think i could be influenced by the design of the product and whether i recognize the brand.",
+      "ai_answer_clean": "i mostly come across new products by chance when i’m shopping or if a friend mentions something they like. if it seems practical, within my usual budget, and doesn’t have a scent or texture i dislike, i might pick it up to see how it works.",
+      "cosine_similarity_raw": 0.528773,
+      "cosine_similarity_100": 76.44,
+      "bertscore_precision": 77.27,
+      "bertscore_recall": 78.6,
+      "bertscore_f1": 77.93,
+      "bleu": 1.12,
+      "rouge1_f1": 24.18,
+      "rouge2_f1": 2.25,
+      "rougeL_f1": 13.19,
+      "bleurt_status": "available",
+      "bleurt_score": 0.33734,
+      "bleurt_score_100": 33.73,
+      "moverscore_status": "available",
+      "moverscore_score": 0.06688,
+      "moverscore_score_100": 6.69,
+      "llm_judge_status": "available",
+      "llm_judge": {
+        "semantic_alignment": 3,
+        "behavioural_alignment": 3,
+        "preference_alignment": 2,
+        "personality_alignment": 1,
+        "contextual_alignment": 3,
+        "expressive_alignment": 2,
+        "contradictions": [],
+        "unsupported_claims": [
+          "discovery through friend recommendations",
+          "consideration of practicality, budget, scent, and texture"
+        ],
+        "lost_nuances": [
+          "discovery mainly unintentional in supermarket personal care section",
+          "influence by product design and brand recognition"
+        ],
+        "explanation": "Both answers agree that discovery of new personal care products often occurs incidentally during shopping. The human answer emphasizes unintentional discovery in the supermarket's personal care section and influence by product design and brand recognition. The AI answer adds discovery via friend recommendations and decision factors like practicality, budget, scent, and texture, which are not mentioned by the human. Thus, while the general behavior and context align well, the AI introduces unsupported preference criteria and social influence absent from the human response, and it omits the specific influence of product design and brand recognition noted by the human."
+      },
+      "claim_analysis": {
+        "contradictions": [],
+        "unsupported_claims": [
+          "discovery through friend recommendations",
+          "consideration of practicality, budget, scent, and texture"
+        ],
+        "lost_nuances": [
+          "discovery mainly unintentional in supermarket personal care section",
+          "influence by product design and brand recognition"
+        ],
+        "contradiction_count": 0,
+        "unsupported_claim_count": 2,
+        "lost_nuance_count": 2,
+        "ai_claim_denominator": 3,
+        "contradiction_rate": 0.0,
+        "unsupported_claim_rate": 0.6667
+      },
+      "overall_human_fidelity_index": 58.29,
+      "semantic_fidelity": 48.7,
+      "behavioural_fidelity": 56.25,
+      "preference_fidelity": 50.0,
+      "personality_fidelity": 25.0,
+      "contextual_fidelity": 75.0,
+      "expressive_fidelity": 50.0,
+      "factual_consistency": 77.78,
+      "contradiction_rate": 0.0,
+      "unsupported_claim_rate": 0.6667,
+      "contradiction_count": 0,
+      "unsupported_claim_count": 2,
+      "lost_nuance_count": 2,
+      "incomplete": false,
+      "missing_components": [],
+      "ai_claim_denominator": 3
+    }
+  ]
+}

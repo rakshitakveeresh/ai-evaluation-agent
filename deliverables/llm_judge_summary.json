@@ -1,0 +1,41 @@
+{
+  "n_pairs": 30,
+  "overall_fidelity": 62.32,
+  "evaluation_errors": 0,
+  "mean_confidence": 4.1,
+  "mean_llm_score": 2.94,
+  "mean_semantic_similarity": 0.52,
+  "person_scores": {
+    "c_human": 70.0,
+    "g_human": 58.14,
+    "s_human": 58.81
+  },
+  "category_scores": {
+    "brand loyalty": 71.32,
+    "influences": 44.93,
+    "product preferences": 64.25,
+    "shopping behavior": 61.9
+  },
+  "target_context_evidence": {
+    "none": 27,
+    "weak": 2,
+    "explicit": 1
+  },
+  "target_context_by_person": {
+    "c_human": {
+      "none": 9,
+      "weak": 1,
+      "explicit": 0
+    },
+    "g_human": {
+      "none": 8,
+      "weak": 1,
+      "explicit": 1
+    },
+    "s_human": {
+      "none": 10,
+      "weak": 0,
+      "explicit": 0
+    }
+  }
+}

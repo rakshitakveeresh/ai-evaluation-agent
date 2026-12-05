@@ -1,0 +1,11 @@
+.env
+__pycache__/
+mlruns/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.DS_Store
+~$*
